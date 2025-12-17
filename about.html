@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Predictive Analytics - PA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d4ff;
+            --secondary: #ff006e;
+            --accent: #8338ec;
+            --dark-bg: #0a0e27;
+            --dark-card: #1a1f3a;
+            --light-text: #e0e0ff;
+            --muted: #7a8aa0;
+            --glow-blue: rgba(0, 212, 255, 0.3);
+            --glow-purple: rgba(131, 56, 236, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1629 100%);
+            color: var(--light-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            z-index: 1000;
+
+            background: rgba(10, 14, 39, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+
+            transition: box-shadow 0.3s ease;
+        }
+
+
+       .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+
+            background: linear-gradient(90deg, #00e5ff, #00b4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            text-shadow:
+                0 0 10px rgba(0, 229, 255, 0.6),
+                0 0 25px rgba(0, 229, 255, 0.35),
+                0 0 45px rgba(0, 229, 255, 0.15);
+        }
+
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #8338ec);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(131, 56, 236, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            flex: 1;
+            z-index: 10;
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00d4ff, #ff006e, #8338ec);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--muted);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #00d4ff, #8338ec);
+            color: #0a0e27;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.6);
+        }
+
+        .hero-visual {
+            flex: 1;
+            height: 500px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .neural-viz {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .neural-node {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.8), rgba(131, 56, 236, 0.3));
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.2);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.2); }
+            50% { box-shadow: 0 0 50px rgba(0, 212, 255, 0.8), inset 0 0 30px rgba(255, 255, 255, 0.3); }
+        }
+
+        .neural-node:nth-child(1) {
+            top: 10%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+
+        .neural-node:nth-child(2) {
+            top: 40%;
+            left: 50%;
+            width: 80px;
+            height: 80px;
+            animation-delay: 0.5s;
+        }
+
+        .neural-node:nth-child(3) {
+            top: 70%;
+            left: 20%;
+            animation-delay: 1s;
+        }
+
+        .neural-node:nth-child(4) {
+            top: 25%;
+            right: 15%;
+            animation-delay: 1.5s;
+        }
+
+        .neural-node:nth-child(5) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 0.8s;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Content Sections */
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 5rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #00d4ff, #8338ec);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(26, 31, 58, 0.8), rgba(26, 31, 58, 0.4));
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .card-text {
+            color: var(--light-text);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, rgba(131, 56, 236, 0.1), rgba(0, 212, 255, 0.05));
+            border-left: 3px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover {
+            border-left-color: var(--secondary);
+            transform: translateX(10px);
+        }
+
+        .feature-box h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-box p {
+            color: var(--muted);
+        }
+
+        .full-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--light-text);
+            margin-bottom: 2rem;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Closing Section */
+        .closing-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(131, 56, 236, 0.1), rgba(0, 212, 255, 0.05));
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            margin-top: 5rem;
+        }
+
+        .closing-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00d4ff, #8338ec);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .closing-text {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 1px solid rgba(0, 212, 255, 0.1);
+            padding: 2rem;
+            text-align: center;
+            color: var(--muted);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                padding: 2rem 1rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-visual {
+                margin-top: 2rem;
+                height: 300px;
+            }
+
+            nav {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .divider {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            margin: 2rem auto;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+    <a href="index.html" class="logo">PA</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="learningpath.html">Learning Path</a>
+        <a href="assessment.html">Assessment</a>
+        <a href="faculty-login.html">Faculty Login</a>
+    </nav>
+</header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">About Predictive Analytics</h1>
+            <p class="hero-subtitle">Decoding the Future: Intelligence Through Data-Driven Foresight</p>
+            <a href="#content" class="cta-button">Explore the Discipline</a>
+        </div>
+        <div class="hero-visual">
+            <div class="neural-viz">
+                <div class="neural-node"></div>
+                <div class="neural-node"></div>
+                <div class="neural-node"></div>
+                <div class="neural-node"></div>
+                <div class="neural-node"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div id="content" class="content-wrapper">
+        <!-- What is Predictive Analytics -->
+        <section class="section">
+            <h2 class="section-title">What is Predictive Analytics?</h2>
+            <div class="divider"></div>
+            <p class="full-text">
+                Predictive Analytics represents the convergence of <span class="highlight">statistical science, machine learning, and computational intelligence</span> to forecast future outcomes based on historical data patterns. It transcends traditional reactive analytics by enabling organizations and autonomous systems to adopt <span class="highlight">proactive decision-making strategies</span>.
+            </p>
+            <p class="full-text">
+                At its core, Predictive Analytics employs sophisticated algorithms and mathematical models to identify patterns within vast datasets, extracting meaningful insights that illuminate probable future states. This discipline forms the intellectual foundation for intelligent systems ranging from autonomous vehicles to medical diagnostics, from financial forecasting to intelligent robotics.
+            </p>
+            
+            <div class="feature-box">
+                <h4>🎯 Core Definition</h4>
+                <p>Predictive Analytics is the science and practice of extracting information from data to predict future events, enabling data-driven decision-making in complex systems and intelligent technologies.</p>
+            </div>
+
+            <div class="feature-box">
+                <h4>🔮 The Prediction Paradigm</h4>
+                <p>Traditional analytics answers "What happened?" — Predictive Analytics answers "What will happen?" and crucially, "Why will it happen?", creating a bridge between observation and foresight.</p>
+            </div>
+
+            <div class="feature-box">
+                <h4>⚡ Real-World Impact</h4>
+                <p>From predicting equipment failures in industrial robots to forecasting patient outcomes in healthcare, predictive models drive actionable intelligence across every domain of modern technology.</p>
+            </div>
+        </section>
+
+        <!-- Evolution and Historical Context -->
+        <section class="section">
+            <h2 class="section-title">Evolution: From Analytics to Prophecy</h2>
+            <div class="divider"></div>
+            <p class="full-text">
+                The evolution of Predictive Analytics traces a remarkable journey from early statistical regression models to sophisticated deep learning architectures. What began as simple linear forecasting has transformed into a multidisciplinary field leveraging <span class="highlight">artificial intelligence, neural networks, and quantum computing paradigms</span>.
+            </p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3 class="card-title">Statistical Era (1920s-1990s)</h3>
+                    <p class="card-text">Linear regression, logistic models, and ARIMA forecasting dominated, providing foundational methods for time-series prediction and parametric inference in structured datasets.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Machine Learning Revolution (1990s-2010s)</h3>
+                    <p class="card-text">Decision trees, random forests, support vector machines, and ensemble methods emerged, handling non-linear relationships and unstructured data at scale with unprecedented accuracy.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Deep Learning Era (2010s-Present)</h3>
+                    <p class="card-text">Neural networks, transformers, and sophisticated architectures enable learning from massive datasets, powering computer vision, natural language processing, and autonomous decision systems.</p>
+                </div>
+            </div>
+
+            <p class="full-text" style="margin-top: 2rem;">
+                Today, we stand at the precipice of a new frontier where predictive models increasingly incorporate <span class="highlight">causal inference, explainable AI, and federated learning</span>, addressing the demands of privacy-preserving, interpretable, and ethically-grounded intelligent systems.
+            </p>
+        </section>
+
+        <!-- Intersection with AI and ML -->
+        <section class="section">
+            <h2 class="section-title">The AI-ML-PA Trinity</h2>
+            <div class="divider"></div>
+            <p class="full-text">
+                Predictive Analytics exists at the intersection of <span class="highlight">Artificial Intelligence (AI), Machine Learning (ML), and domain expertise</span>. While AI represents the broader vision of intelligent systems, and ML provides the algorithmic machinery, Predictive Analytics applies this power to foresee and shape future outcomes.
+            </p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3 class="card-title">Artificial Intelligence</h3>
+                    <p class="card-text">The overarching discipline enabling machines to simulate human intelligence, reason about uncertainty, and make autonomous decisions within complex, dynamic environments.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Machine Learning</h3>
+                    <p class="card-text">The computational substrate enabling systems to learn patterns from data without explicit programming, improving performance through iterative refinement and adaptation.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Predictive Analytics</h3>
+                    <p class="card-text">The practical application layer that leverages AI and ML to forecast future states, enabling proactive interventions in robotics, healthcare, finance, and autonomous systems.</p>
+                </div>
+            </div>
+
+            <p class="full-text" style="margin-top: 2rem;">
+                Consider autonomous vehicles: AI provides the decision-making framework, ML learns from driving patterns, and Predictive Analytics forecasts potential collisions, enabling real-time steering corrections. This synergy defines modern intelligent systems.
+            </p>
+        </section>
+
+        <!-- Robotics and Autonomous Systems -->
+        <section class="section">
+            <h2 class="section-title">Predictive Analytics in Robotics & Autonomous Systems</h2>
+            <div class="divider"></div>
+            <p class="full-text">
+                In the realm of robotics, Predictive Analytics transforms machines from reactive devices into <span class="highlight">anticipatory intelligent agents</span>. Robotic systems now predict environmental changes, forecast equipment degradation, and preemptively optimize actions to achieve objectives with unprecedented autonomy.
+            </p>
+
+            <div class="feature-box">
+                <h4>🤖 Predictive Maintenance in Industrial Robotics</h4>
+                <p>Sensors continuously stream operational data into predictive models that forecast bearing failures, actuator degradation, and electrical anomalies weeks in advance, minimizing unexpected downtime and extending asset lifetime.</p>
+            </div>
+
+            <div class="feature-box">
+                <h4>🚗 Autonomous Vehicle Decision Making</h4>
+                <p>Self-driving vehicles leverage predictive models to anticipate pedestrian movements, predict traffic light transitions, and forecast road hazards, enabling safer, more efficient navigation through complex urban environments.</p>
+            </div>
+
+            <div class="feature-box">
+                <h4>🦾 Collaborative Robotics & Human Prediction</h4>
+                <p>Collaborative robots predict human worker intentions and movements in shared workspaces, enabling safer, more intuitive human-robot interaction without explicit programming of every interaction scenario.</p>
+            </div>
+
+            <div class="feature-box">
+                <h4>🎯 Drone Navigation & Environmental Prediction</h4>
+                <p>Autonomous aerial systems predict wind patterns, weather changes, and environmental obstacles, enabling long-duration autonomous missions with minimal human intervention and enhanced safety margins.</p>
+            </div>
+
+            <p class="full-text" style="margin-top: 2rem;">
+                The convergence of predictive analytics and robotics represents a fundamental shift from programmed automation to adaptive, intelligent systems that understand, anticipate, and respond to dynamic complexity with human-like foresight.
+            </p>
+        </section>
+
+        <!-- Data-Driven Intelligence -->
+        <section class="section">
+            <h2 class="section-title">The Imperative of Data-Driven Intelligence</h2>
+            <div class="divider"></div>
+            <p class="full-text">
+                We live in an era where <span class="highlight">data represents the most valuable asset</span> in every domain—healthcare, finance, manufacturing, and governance. Predictive Analytics transforms this raw data into actionable intelligence, creating a competitive advantage for organizations and enabling superior decision-making across all sectors.
+            </p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3 class="card-title">Healthcare Intelligence</h3>
+                    <p class="card-text">Predictive models analyze patient histories, genetic data, and lifestyle factors to forecast disease progression, enabling early interventions that save lives and reduce healthcare costs exponentially.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Financial Forecasting</h3>
+                    <p class="card-text">Advanced predictive models analyze market microstructure, economic indicators, and sentiment data to forecast price movements, portfolio risk, and systemic financial instabilities with remarkable precision.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Supply Chain Optimization</h3>
+                    <p class="card-text">Predictive analytics forecast demand patterns, supplier disruptions, and logistics challenges, enabling enterprises to maintain optimal inventory levels and ensure resilient supply chains.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Climate & Environmental Systems</h3>
+                    <p class="card-text">Sophisticated climate models predict extreme weather events, ecosystem changes, and environmental tipping points, informing policy decisions and enabling proactive climate adaptation strategies.</p>
+                </div>
+            </div>
+
+            <p class="full-text" style="margin-top: 2rem;">
+                In every domain, organizations that master predictive analytics gain the ability to anticipate disruptions, optimize resources, and make decisions with clarity that reactive analytics can never provide. This represents a fundamental competitive advantage in an increasingly data-rich world.
+            </p>
+        </section>
+
+        <!-- Ethical and Societal Implications -->
+        <section class="section">
+            <h2 class="section-title">Ethics, Fairness & Societal Responsibility</h2>
+            <div class="divider"></div>
+            <p class="full-text">
+                The power of Predictive Analytics comes with profound responsibility. <span class="highlight">Algorithmic bias, data privacy violations, and unintended societal consequences</span> represent critical challenges that intelligent practitioners must navigate with vigilance and ethical rigor.
+            </p>
+
+            <div class="feature-box">
+                <h4>⚖️ Bias and Fairness</h4>
+                <p>Predictive models trained on historical data risk perpetuating systemic biases in lending, hiring, and criminal justice. Modern practitioners must implement fairness constraints and bias auditing to ensure equitable outcomes.</p>
+            </div>
+
+            <div class="feature-box">
+                <h4>🔐 Privacy and Data Protection</h4>
+                <p>Personal data fuels predictive systems, raising critical questions about consent, data ownership, and surveillance. Techniques like differential privacy and federated learning offer pathways to prediction without compromising individual privacy.</p>
+            </div>
+
+            <div class="feature-box">
+                <h4>🎓 Explainability and Transparency</h4>
+                <p>Black-box predictive models make decisions affecting human lives in healthcare, finance, and justice. Explainable AI techniques are essential to ensure stakeholders understand why predictions are made and trust algorithmic decisions.</p>
+            </div>
+
+            <div class="feature-box">
+                <h4>🌍 Environmental and Social Impact</h4>
+                <p>Predictive systems drive resource allocation across society. Practitioners must consider the broader environmental and social ramifications of their models, ensuring predictions serve collective wellbeing, not merely narrow commercial interests.</p>
+            </div>
+
+            <p class="full-text" style="margin-top: 2rem;">
+                The future belongs to organizations and practitioners who recognize that predictive power demands ethical wisdom. This course emphasizes not just technical excellence, but <span class="highlight">responsible innovation</span> that serves humanity's collective flourishing.
+            </p>
+        </section>
+
+        <!-- Future Frontiers -->
+        <section class="section">
+            <h2 class="section-title">The Future Frontier of Predictive Analytics</h2>
+            <div class="divider"></div>
+            <p class="full-text">
+                The next decade promises revolutionary advances in Predictive Analytics. <span class="highlight">Causal inference, federated learning, quantum computing, and multimodal AI</span> will enable predictions with unprecedented accuracy and scope, while simultaneously addressing privacy and ethical concerns.
+            </p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3 class="card-title">Causal Reasoning</h3>
+                    <p class="card-text">Moving beyond correlation to genuine causal understanding, enabling interventions that create desired outcomes rather than merely forecasting passive futures.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Federated Intelligence</h3>
+                    <p class="card-text">Collaborative predictive models trained across distributed data sources without centralizing sensitive information, enabling predictions at scale while preserving privacy.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Quantum Predictions</h3>
+                    <p class="card-text">Quantum computing will enable solving optimization problems and analyzing datasets at scales currently impossible, revolutionizing financial forecasting and molecular predictions.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Embodied AI Intelligence</h3>
+                    <p class="card-text">Predictive models integrated into physical robots and autonomous systems that learn, predict, and adapt in real-time within dynamic physical environments with human-like intuition.</p>
+                </div>
+            </div>
+
+            <p class="full-text" style="margin-top: 2rem;">
+                The practitioners who master these emerging frontiers will shape the trajectory of intelligent systems and define how humanity harnesses predictive power to solve existential challenges while creating unprecedented opportunities.
+            </p>
+        </section>
+
+        <!-- Closing Statement -->
+        <section class="closing-section">
+            <h2 class="closing-title">Why Predictive Analytics Matters Now</h2>
+            <p class="closing-text">
+                In an era of unprecedented complexity and rapid change, the ability to forecast futures and make proactive decisions represents the highest form of organizational and individual intelligence. Predictive Analytics is not merely a technical discipline—it is a lens through which to understand, navigate, and shape the future. This course equips you with the knowledge, skills, and ethical frameworks to become a master practitioner of predictive intelligence, capable of solving humanity's most pressing challenges through data-driven foresight.
+            </p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Predictive Analytics (PA) — Advanced Academic Platform | Designed for Intelligent Systems</p>
+        <p>Pioneering the future through data-driven foresight and ethical AI innovation</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* ===================== EXISTING CODE (UNCHANGED) ===================== */
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#') {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    });
+});
+
+// Disable right-click and certain key combinations
+document.addEventListener('contextmenu', event => event.preventDefault());
+document.addEventListener('keydown', function (event) {
+    if (event.keyCode === 123) event.preventDefault(); // F12
+    if (event.ctrlKey && event.shiftKey && event.keyCode === 73) event.preventDefault(); // Ctrl+Shift+I
+    if (event.ctrlKey && event.keyCode === 85) event.preventDefault(); // Ctrl+U
+});
+
+// Intersection Observer for scroll animations
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.section').forEach(section => {
+    observer.observe(section);
+});
+
+// Header scroll effect
+window.addEventListener('scroll', () => {
+    const header = document.querySelector('header');
+    header.style.boxShadow = window.scrollY > 50
+        ? '0 10px 30px rgba(0, 212, 255, 0.1)'
+        : 'none';
+});
+
+
+
+</script>
+
+</body>
+</html>

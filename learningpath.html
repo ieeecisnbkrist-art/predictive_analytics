@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Path - Predictive Analytics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1428 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Neural Network Background Animation */
+        .neural-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+        }
+
+        .neural-bg canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Header */
+        header {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 200, 0.2);
+            padding: 1.2rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 255, 200, 0.1);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00ffc8 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #00ffc8;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00ffc8, #00d4ff);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 100px;
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .header-section h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00ffc8 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 200, 0.3);
+        }
+
+        .header-section p {
+            font-size: 1.1rem;
+            color: #a0a0a0;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Units Grid */
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .unit-card {
+            background: rgba(20, 30, 60, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 255, 200, 0.3);
+            border-radius: 15px;
+            padding: 2.5rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .unit-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 200, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 255, 200, 0.8);
+            box-shadow: 0 20px 60px rgba(0, 255, 200, 0.2);
+        }
+
+        .unit-card:hover::before {
+            opacity: 1;
+        }
+
+        .unit-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #00ffc8;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(0, 255, 200, 0.5);
+        }
+
+        .unit-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .unit-description {
+            font-size: 0.95rem;
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .topic-count {
+            display: inline-block;
+            background: rgba(0, 255, 200, 0.15);
+            color: #00ffc8;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 255, 200, 0.3);
+        }
+
+        .unit-card:hover .topic-count {
+            background: rgba(0, 255, 200, 0.25);
+            border-color: rgba(0, 255, 200, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 1px solid rgba(0, 255, 200, 0.2);
+            padding: 2rem;
+            text-align: center;
+            color: #707070;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-section h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .units-grid {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .unit-card {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .unit-card:nth-child(2) { animation-delay: 0.2s; }
+        .unit-card:nth-child(3) { animation-delay: 0.4s; }
+        .unit-card:nth-child(4) { animation-delay: 0.6s; }
+        .unit-card:nth-child(5) { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+    <div class="neural-bg">
+        <canvas id="neuralCanvas"></canvas>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">PREDICTIVE ANALYTICS</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="syllabus.html">Syllabus</a></li>
+                <li><a href="learningpath.html">Learning Path</a></li>
+                <li><a href="assessment.html">Assessment</a></li>
+                <li><a href="faculty-login.html">Faculty Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="header-section">
+            <h1>Learning Path</h1>
+            <p>Navigate through five comprehensive units of Predictive Analytics. Select a unit to explore topics, detailed explanations, and video tutorials.</p>
+        </section>
+
+        <section class="units-grid">
+            <div class="unit-card" onclick="navigateToUnit(1)">
+                <div class="unit-number">UNIT I</div>
+                <div class="unit-title">Introduction to Predictive Analytics</div>
+                <div class="unit-description">Explore the fundamentals of predictive analytics, business intelligence, types of models, and real-world applications across marketing, finance, healthcare, and education.</div>
+                <span class="topic-count">8 Topics</span>
+            </div>
+
+            <div class="unit-card" onclick="navigateToUnit(2)">
+                <div class="unit-number">UNIT II</div>
+                <div class="unit-title">Data Preparation & Feature Engineering</div>
+                <div class="unit-description">Master data preprocessing, cleaning, feature selection, dimensionality reduction, encoding, and strategies for handling imbalanced datasets.</div>
+                <span class="topic-count">7 Topics</span>
+            </div>
+
+            <div class="unit-card" onclick="navigateToUnit(3)">
+                <div class="unit-number">UNIT III</div>
+                <div class="unit-title">Predictive Modeling: Regression & Classification</div>
+                <div class="unit-description">Learn regression models, classification algorithms, overfitting/underfitting concepts, bias-variance trade-off, and model selection techniques.</div>
+                <span class="topic-count">9 Topics</span>
+            </div>
+
+            <div class="unit-card" onclick="navigateToUnit(4)">
+                <div class="unit-number">UNIT IV</div>
+                <div class="unit-title">Model Evaluation & Validation</div>
+                <div class="unit-description">Understand cross-validation, evaluation metrics, confusion matrix, ROC curves, AUC analysis, and techniques for assessing model robustness.</div>
+                <span class="topic-count">9 Topics</span>
+            </div>
+
+            <div class="unit-card" onclick="navigateToUnit(5)">
+                <div class="unit-number">UNIT V</div>
+                <div class="unit-title">Advanced Topics and Applications</div>
+                <div class="unit-description">Explore model deployment, AI-driven systems, ethical AI, data governance, real-world case studies, and future trends in predictive intelligence.</div>
+                <span class="topic-count">7 Topics</span>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Predictive Analytics Learning Platform. All rights reserved.</p>
+        <p>Designed for Advanced Learners | AI-Powered Education</p>
+    </footer>
+
+    <script>
+        function navigateToUnit(unitNumber) {
+            window.location.href = `unit${unitNumber}.html`;
+        }
+
+        // Neural Network Canvas Animation
+        const canvas = document.getElementById('neuralCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const particles = [];
+        const particleCount = 50;
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                radius: Math.random() * 1.5
+            });
+        }
+
+        function drawNeural() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(particle => {
+                particle.x += particle.vx;
+                particle.y += particle.vy;
+
+                if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
+                if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
+
+                ctx.fillStyle = 'rgba(0, 255, 200, 0.5)';
+                ctx.beginPath();
+                ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        ctx.strokeStyle = `rgba(0, 255, 200, ${0.1 * (1 - distance / 150)})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(drawNeural);
+        }
+
+
+        // Disable right-click and certain key combinations
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('keydown', function (event) {
+            // Disable F12
+            if (event.keyCode === 123) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+Shift+I
+            if (event.ctrlKey && event.shiftKey && event.keyCode === 73) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+U
+            if (event.ctrlKey && event.keyCode === 85) {
+                event.preventDefault();
+            }
+        });
+        
+        drawNeural();
+    </script>
+</body>
+</html>

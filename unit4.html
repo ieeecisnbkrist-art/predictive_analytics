@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIT IV – Model Evaluation and Validation | Predictive Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f23 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 200, 0.2);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 255, 200, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00ffc8;
+            text-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: #b0b0e0;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00ffc8, #0099ff);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00ffc8;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(0, 255, 200, 0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 80%, rgba(0, 153, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 50%;
+            z-index: 2;
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #00ffc8;
+            text-shadow: 0 0 20px rgba(0, 255, 200, 0.6);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #b0b0e0;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-visual {
+            max-width: 45%;
+            height: 500px;
+            position: relative;
+            z-index: 2;
+            animation: slideInRight 0.8s ease;
+        }
+
+        .neural-animation {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.1), rgba(0, 153, 255, 0.1));
+            border-radius: 20px;
+            border: 2px solid rgba(0, 255, 200, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            animation: pulse 3s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(0, 255, 200, 0.2), inset 0 0 40px rgba(0, 255, 200, 0.05);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 40px rgba(0, 255, 200, 0.2), inset 0 0 40px rgba(0, 255, 200, 0.05);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 0 60px rgba(0, 255, 200, 0.4), inset 0 0 60px rgba(0, 255, 200, 0.1);
+            }
+        }
+
+        /* Syllabus Section */
+        .syllabus-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #00ffc8;
+            text-shadow: 0 0 15px rgba(0, 255, 200, 0.5);
+            margin-bottom: 3rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .syllabus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .syllabus-card {
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.05) 0%, rgba(0, 153, 255, 0.05) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .syllabus-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .syllabus-card:hover {
+            border-color: rgba(0, 255, 200, 0.5);
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.2);
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.1) 0%, rgba(0, 153, 255, 0.1) 100%);
+        }
+
+        .syllabus-card:hover::before {
+            left: 100%;
+        }
+
+        .syllabus-card h3 {
+            color: #00ffc8;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .syllabus-card p {
+            color: #a0a0c0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Topic Section */
+        .topic-section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, rgba(15, 25, 60, 0.8) 0%, rgba(25, 15, 60, 0.8) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 255, 200, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 255, 200, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .topic-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .topic-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00ffc8, #0099ff);
+            color: #0a0e27;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .topic-card h2 {
+            font-size: 2rem;
+            color: #00ffc8;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(0, 255, 200, 0.4);
+        }
+
+        .topic-content {
+            color: #d0d0e8;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .topic-content p {
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box {
+            background: rgba(0, 255, 200, 0.05);
+            border-left: 4px solid #00ffc8;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            color: #b0d0e8;
+        }
+
+        .video-container {
+            margin-top: 2rem;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 255, 200, 0.15);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .divider {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.5), transparent);
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '◆';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #00ffc8;
+            font-size: 1rem;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f23 100%);
+            padding: 0 1rem;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.08) 0%, rgba(0, 153, 255, 0.08) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 20px;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .summary-section h2 {
+            font-size: 2rem;
+            color: #00ffc8;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .summary-section p {
+            color: #d0d0e8;
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 1px solid rgba(0, 255, 200, 0.2);
+            padding: 2rem;
+            text-align: center;
+            color: #a0a0c0;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .hero-content,
+            .hero-visual {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav a {
+                margin: 0 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .topic-card {
+                padding: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">PA Academy</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="syllabus.html">Syllabus</a>
+            <a href="learning-path.html">Learning Path</a>
+            <a href="assessment.html">Assessment</a>
+            <a href="faculty-login.html">Faculty Login</a>
+        </nav>
+    </header>
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>UNIT IV – Model Evaluation, Validation, and Optimization</h1>
+
+        <p class="subtitle">
+            Measure, Validate, and Improve Predictive Model Performance
+        </p>
+
+        <p style="color: #a0a0c0; margin-bottom: 2rem;">
+            This unit focuses on evaluating and validating predictive models to ensure
+            reliability and generalization. Learn how datasets are split into training,
+            testing, and validation sets, and how cross-validation techniques such as
+            k-Fold, Stratified k-Fold, and Leave-One-Out Cross-Validation (LOOCV) are
+            applied to assess model performance.
+        </p>
+
+        <p style="color: #8fa4ff;">
+            Emphasis is placed on <strong>evaluation metrics</strong> (Accuracy, Precision,
+            Recall, F1-Score, ROC-AUC, Confusion Matrix), understanding the
+            <strong>bias–variance trade-off</strong>, preventing <strong>overfitting</strong>,
+            and optimizing models through <strong>hyperparameter tuning</strong> using
+            Grid Search and Random Search.
+        </p>
+    </div>
+
+    <div class="hero-visual">
+        <div class="neural-animation">📊</div>
+    </div>
+</section>
+
+
+
+    <!-- Syllabus Section -->
+<section class="syllabus-section" id="syllabus">
+    <h2 class="section-title">Unit IV Syllabus Overview</h2>
+
+    <div class="syllabus-grid">
+        <div class="syllabus-card">
+            <h3>📂 Data Splitting</h3>
+            <p>
+                Training, testing, and validation sets for building reliable
+                and unbiased predictive models.
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>🔁 Cross-Validation</h3>
+            <p>
+                Model validation techniques including k-Fold, Stratified k-Fold,
+                and Leave-One-Out Cross-Validation (LOOCV).
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>📊 Evaluation Metrics</h3>
+            <p>
+                Performance measures such as Accuracy, Precision, Recall,
+                F1-Score, and ROC–AUC for classification models.
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>🧮 Confusion Matrix</h3>
+            <p>
+                Understanding true positives, false positives, true negatives,
+                and false negatives for model assessment.
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>📄 Classification Report</h3>
+            <p>
+                Comprehensive performance summary including precision, recall,
+                F1-score, and support for each class.
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>⚖️ Bias–Variance Trade-off</h3>
+            <p>
+                Understanding underfitting, overfitting, and balancing model
+                complexity for better generalization.
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>🚫 Overfitting & Underfitting</h3>
+            <p>
+                Causes, symptoms, and prevention strategies such as regularization
+                and cross-validation.
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>🎛️ Hyperparameter Tuning</h3>
+            <p>
+                Improving model performance through systematic tuning of
+                hyperparameters.
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>🔍 Grid Search & Random Search</h3>
+            <p>
+                Automated techniques for finding optimal hyperparameter
+                combinations efficiently.
+            </p>
+        </div>
+    </div>
+</section>
+
+
+
+    <div class="divider"></div>
+
+   <!-- Topic 1 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">1</div>
+        <h2>Training, Testing, and Validation Sets</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Definition:</strong> Training, Testing, and Validation Sets are
+                subsets of a dataset used to build, evaluate, and validate predictive
+                models. Splitting data into these sets helps assess how well a model
+                generalizes to unseen data.
+            </p>
+
+            <p>
+                Proper data splitting prevents overfitting and ensures that model
+                performance metrics accurately reflect real-world behavior rather than
+                memorization of training data.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Core Idea:</strong> A model must be evaluated on data it has never
+                seen before to ensure reliable and unbiased performance.
+            </div>
+
+            <p><strong>Dataset Splitting:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>
+                    <strong>Training Set:</strong> Used to train the model by learning
+                    patterns and relationships from data.
+                </li>
+                <li>
+                    <strong>Validation Set:</strong> Used to tune hyperparameters and
+                    select the best model configuration.
+                </li>
+                <li>
+                    <strong>Testing Set:</strong> Used to evaluate final model performance
+                    on completely unseen data.
+                </li>
+            </ul>
+
+            <p><strong>Common Data Split Ratios:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>70% Training – 15% Validation – 15% Testing</li>
+                <li>80% Training – 20% Testing (when validation is done via cross-validation)</li>
+            </ul>
+
+            <p><strong>Why Validation Set is Important:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Helps in model selection and hyperparameter tuning</li>
+                <li>Prevents information leakage from test data</li>
+                <li>Ensures fair comparison between different models</li>
+            </ul>
+
+            <p><strong>Common Mistakes to Avoid:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Using test data during model training</li>
+                <li>Tuning hyperparameters on test data</li>
+                <li>Evaluating performance only on training data</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem;">
+                <strong>Real-World Example:</strong> In a student performance prediction
+                system, historical student records are used for training, a validation
+                set helps choose the best model parameters, and the test set evaluates
+                how accurately the model predicts outcomes for new students.
+            </p>
+        </div>
+
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/2XlSwYy6TnA"
+                title="Training Testing Validation Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+
+    <div class="divider"></div>
+
+
+   
+      <!-- Topic 2 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">2</div>
+        <h2>Cross-Validation Techniques</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Definition:</strong> Cross-validation is a statistical technique
+                used to evaluate the generalization performance of a predictive model by
+                repeatedly training and testing it on different subsets of the dataset.
+            </p>
+
+            <p>
+                Unlike a single train–test split, cross-validation provides a more
+                reliable and unbiased estimate of model performance, especially when
+                data is limited.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Core Principle:</strong> Every data point should get a chance to be
+                used for both training and testing to reduce evaluation bias.
+            </div>
+
+            <p><strong>Why Cross-Validation is Needed:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Reduces dependency on a single data split</li>
+                <li>Provides stable and consistent performance estimates</li>
+                <li>Helps detect overfitting and underfitting</li>
+                <li>Essential for fair model comparison</li>
+            </ul>
+
+            <p><strong>1. k-Fold Cross-Validation:</strong></p>
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                In k-fold cross-validation, the dataset is divided into <strong>k</strong>
+                equal-sized folds.
+            </p>
+            <ul style="margin-left: 2.5rem; color: #d0d0e8;">
+                <li>The model is trained on <strong>k − 1</strong> folds</li>
+                <li>The remaining fold is used for testing</li>
+                <li>This process is repeated <strong>k</strong> times</li>
+                <li>Final performance is the average of all k results</li>
+            </ul>
+
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                <em>Common values:</em> k = 5 or k = 10
+            </p>
+
+            <p><strong>2. Stratified k-Fold Cross-Validation:</strong></p>
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                Stratified k-fold ensures that each fold maintains the same class
+                distribution as the original dataset.
+            </p>
+            <ul style="margin-left: 2.5rem; color: #d0d0e8;">
+                <li>Preserves class proportions in every fold</li>
+                <li>Prevents biased evaluation in imbalanced datasets</li>
+                <li>Most suitable for classification problems</li>
+            </ul>
+
+            <p><strong>3. Leave-One-Out Cross-Validation (LOOCV):</strong></p>
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                In LOOCV, each data point is used once as a test instance while all
+                remaining data points form the training set.
+            </p>
+            <ul style="margin-left: 2.5rem; color: #d0d0e8;">
+                <li>Total iterations equal to number of data points</li>
+                <li>Almost unbiased performance estimate</li>
+                <li>Very high computational cost</li>
+            </ul>
+
+            <p><strong>Comparison of Cross-Validation Techniques:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li><strong>k-Fold:</strong> Balanced accuracy and efficiency</li>
+                <li><strong>Stratified k-Fold:</strong> Best for imbalanced classification</li>
+                <li><strong>LOOCV:</strong> Most accurate but computationally expensive</li>
+            </ul>
+
+            <p><strong>Advantages of Cross-Validation:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Improves reliability of performance metrics</li>
+                <li>Reduces risk of overfitting</li>
+                <li>Enhances confidence in model selection</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem;">
+                <strong>Real-World Example:</strong> In credit risk assessment, stratified
+                k-fold cross-validation ensures that both defaulters and non-defaulters
+                are represented in every fold, leading to fair and consistent evaluation.
+            </p>
+        </div>
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+
+
+
+    <div class="divider"></div>
+    <!-- Topic 3 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">3</div>
+        <h2>Evaluation Metrics: Accuracy, Precision, Recall, F1 Score, ROC–AUC</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Definition:</strong> Evaluation metrics are quantitative measures
+                used to assess how effectively a predictive model performs by comparing
+                its predicted outputs with the actual ground-truth labels.
+            </p>
+
+            <p>
+                Different metrics highlight different aspects of model performance.
+                Selecting the appropriate metric depends on the problem type, class
+                distribution, and the cost associated with prediction errors.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Important Note:</strong> A model with high accuracy may still be
+                unreliable if it performs poorly on critical or minority classes.
+            </div>
+
+            <p><strong>Confusion Matrix Foundation:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li><strong>TP (True Positive):</strong> Correctly predicted positive cases</li>
+                <li><strong>TN (True Negative):</strong> Correctly predicted negative cases</li>
+                <li><strong>FP (False Positive):</strong> Incorrectly predicted positives</li>
+                <li><strong>FN (False Negative):</strong> Incorrectly predicted negatives</li>
+            </ul>
+
+            <p><strong>1. Accuracy:</strong></p>
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                Accuracy measures the overall correctness of the model.<br>
+                <strong>Accuracy = (TP + TN) / (TP + TN + FP + FN)</strong>
+            </p>
+            <ul style="margin-left: 2.5rem; color: #d0d0e8;">
+                <li>Simple and intuitive metric</li>
+                <li>Misleading for imbalanced datasets</li>
+            </ul>
+
+            <p><strong>2. Precision:</strong></p>
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                Precision measures how many predicted positives are actually correct.<br>
+                <strong>Precision = TP / (TP + FP)</strong>
+            </p>
+            <ul style="margin-left: 2.5rem; color: #d0d0e8;">
+                <li>Focuses on minimizing false positives</li>
+                <li>Critical in spam detection and fraud alerts</li>
+            </ul>
+
+            <p><strong>3. Recall (Sensitivity):</strong></p>
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                Recall measures how many actual positives are correctly identified.<br>
+                <strong>Recall = TP / (TP + FN)</strong>
+            </p>
+            <ul style="margin-left: 2.5rem; color: #d0d0e8;">
+                <li>Focuses on minimizing false negatives</li>
+                <li>Essential in medical diagnosis and safety systems</li>
+            </ul>
+
+            <p><strong>4. F1 Score:</strong></p>
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                The F1 Score is the harmonic mean of precision and recall.<br>
+                <strong>F1 = 2 × (Precision × Recall) / (Precision + Recall)</strong>
+            </p>
+            <ul style="margin-left: 2.5rem; color: #d0d0e8;">
+                <li>Balances precision and recall</li>
+                <li>Useful when class distribution is uneven</li>
+            </ul>
+
+            <p><strong>5. ROC Curve and AUC:</strong></p>
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                The ROC (Receiver Operating Characteristic) curve plots the True Positive
+                Rate against the False Positive Rate at different threshold values.
+            </p>
+            <ul style="margin-left: 2.5rem; color: #d0d0e8;">
+                <li><strong>TPR (Recall):</strong> TP / (TP + FN)</li>
+                <li><strong>FPR:</strong> FP / (FP + TN)</li>
+                <li><strong>AUC:</strong> Measures overall class-separation ability</li>
+                <li>AUC = 1 → Perfect classifier</li>
+                <li>AUC = 0.5 → Random guessing</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem;">
+                <strong>Metric Selection Example:</strong> In cancer detection, recall
+                is prioritized to avoid missing positive cases, whereas in spam filtering,
+                precision is prioritized to avoid blocking valid emails.
+            </p>
+
+            <p>
+                Understanding and selecting the appropriate evaluation metrics is
+                critical for building reliable, fair, and effective predictive models
+                in real-world applications.
+            </p>
+        </div>
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 4 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">4</div>
+        <h2>Confusion Matrix</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Definition:</strong> A Confusion Matrix is a tabular representation
+                that compares actual class labels with predicted class labels to evaluate
+                the performance of a classification model.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Core Idea:</strong> It shows not only how many predictions were correct,
+                but also the types of errors the model makes.
+            </div>
+
+            <p><strong>Binary Confusion Matrix Structure:</strong></p>
+
+            <table style="width:100%; border-collapse: collapse; margin: 1.5rem 0; color:#d0d0e8;">
+                <thead>
+                    <tr style="background: rgba(0,255,200,0.15); text-align: center;">
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:10px;">Actual \ Predicted</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:10px;">Positive</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:10px;">Negative</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">Positive</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">True Positive (TP)</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">False Negative (FN)</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">Negative</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">False Positive (FP)</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">True Negative (TN)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><strong>Metrics Derived from Confusion Matrix:</strong></p>
+            <ul style="margin-left: 1.5rem; color:#d0d0e8;">
+                <li><strong>Accuracy:</strong> (TP + TN) / (TP + TN + FP + FN)</li>
+                <li><strong>Precision:</strong> TP / (TP + FP)</li>
+                <li><strong>Recall:</strong> TP / (TP + FN)</li>
+                <li><strong>F1 Score:</strong> Harmonic mean of precision and recall</li>
+            </ul>
+
+            <p>
+                The confusion matrix is essential for understanding model behavior,
+                especially in imbalanced datasets.
+            </p>
+        </div>
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+    <div class="divider"></div>
+
+
+<!-- Topic 5 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">5</div>
+        <h2>Classification Report</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Definition:</strong> A Classification Report provides a detailed,
+                class-wise evaluation of a classification model using multiple performance
+                metrics.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Purpose:</strong> To analyze how well the model performs for each
+                individual class rather than relying only on overall accuracy.
+            </div>
+
+            <p><strong>Typical Classification Report Format:</strong></p>
+
+            <table style="width:100%; border-collapse: collapse; margin: 1.5rem 0; color:#d0d0e8;">
+                <thead>
+                    <tr style="background: rgba(0,255,200,0.15); text-align: center;">
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:10px;">Class</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:10px;">Precision</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:10px;">Recall</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:10px;">F1-Score</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:10px;">Support</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">Class A</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">0.92</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">0.88</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">0.90</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">120</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">Class B</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">0.85</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">0.90</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">0.87</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:10px; text-align: center;">80</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><strong>Additional Averages:</strong></p>
+            <ul style="margin-left: 1.5rem; color:#d0d0e8;">
+                <li><strong>Macro Average:</strong> Simple average across classes</li>
+                <li><strong>Weighted Average:</strong> Weighted by number of samples</li>
+                <li><strong>Micro Average:</strong> Global metric across all samples</li>
+            </ul>
+
+            <p>
+                Classification reports are essential for identifying class imbalance,
+                weak-performing classes, and guiding further model improvements.
+            </p>
+        </div>
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+    <div class="divider"></div>
+
+
+    <!-- Topic 6 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">6</div>
+        <h2>Bias–Variance Trade-off</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Definition:</strong> The Bias–Variance Trade-off is a fundamental
+                concept in machine learning that explains the balance between a model’s
+                simplicity (bias) and its sensitivity to training data (variance).
+                Achieving the right balance is crucial for good generalization on unseen data.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Core Principle:</strong> Increasing model complexity reduces bias
+                but increases variance, while simplifying a model increases bias but
+                reduces variance.
+            </div>
+
+            <p><strong>Bias vs Variance Comparison:</strong></p>
+
+            <table style="width:100%; border-collapse:collapse; margin:1.5rem 0; color:#d0d0e8; text-align:center;">
+                <thead>
+                    <tr style="background: rgba(0,255,200,0.15);">
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Aspect</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">High Bias</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">High Variance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Model Complexity</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Too Simple</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Too Complex</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Training Error</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">High</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Low</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Testing Error</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">High</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">High</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Main Issue</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Underfitting</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Overfitting</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                Understanding this trade-off helps in selecting suitable models,
+                tuning hyperparameters, and achieving optimal predictive performance.
+            </p>
+        </div>
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 7 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">7</div>
+        <h2>Overfitting</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Definition:</strong> Overfitting occurs when a machine learning model
+                learns not only the underlying patterns in the training data but also the
+                noise and random fluctuations. As a result, the model performs very well on
+                training data but poorly on unseen test data.
+            </p>
+
+            <p>
+                An overfitted model is overly complex and fails to generalize to new data.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Key Insight:</strong> Overfitting indicates high variance — the model
+                is too sensitive to the training dataset.
+            </div>
+
+            <p><strong>Characteristics of Overfitting:</strong></p>
+            <ul style="margin-left:1.5rem; color:#d0d0e8;">
+                <li>Very low training error</li>
+                <li>High testing or validation error</li>
+                <li>Complex decision boundaries</li>
+                <li>Poor generalization to new data</li>
+            </ul>
+
+            <p><strong>Common Causes of Overfitting:</strong></p>
+            <ul style="margin-left:1.5rem; color:#d0d0e8;">
+                <li>Excessively complex models (deep trees, high-degree polynomials)</li>
+                <li>Too many features compared to number of samples</li>
+                <li>Training for too many epochs</li>
+                <li>Noisy or small datasets</li>
+            </ul>
+
+            <p><strong>Overfitting vs Good Fit:</strong></p>
+
+            <table style="width:100%; border-collapse:collapse; margin:1.5rem 0; color:#d0d0e8; text-align:center;">
+                <thead>
+                    <tr style="background: rgba(0,255,200,0.15);">
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Aspect</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Good Fit</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Overfitting</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Training Error</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Low</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Very Low</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Testing Error</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Low</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">High</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Model Complexity</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Balanced</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Too High</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Generalization</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Good</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Poor</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><strong>How to Detect Overfitting:</strong></p>
+            <ul style="margin-left:1.5rem; color:#d0d0e8;">
+                <li>Large gap between training and validation accuracy</li>
+                <li>Validation error increases while training error decreases</li>
+                <li>Unstable performance across different datasets</li>
+            </ul>
+
+            <p><strong>Techniques to Reduce Overfitting:</strong></p>
+            <ul style="margin-left:1.5rem; color:#d0d0e8;">
+                <li>Use cross-validation</li>
+                <li>Reduce model complexity</li>
+                <li>Apply regularization (L1, L2)</li>
+                <li>Early stopping during training</li>
+                <li>Increase training data</li>
+                <li>Use ensemble methods (Random Forest, Bagging)</li>
+            </ul>
+
+            <p style="margin-top:1.5rem;">
+                <strong>Real-World Example:</strong> A decision tree trained without depth
+                restriction may perfectly classify training data but fail to predict
+                new customer behavior accurately due to overfitting.
+            </p>
+        </div>
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 8 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">8</div>
+        <h2>Hyperparameter Tuning</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Definition:</strong> Hyperparameter tuning is the process of selecting
+                the optimal set of hyperparameters for a machine learning algorithm to
+                improve model performance and generalization.
+            </p>
+
+            <p>
+                Hyperparameters are configuration values set <em>before</em> training begins
+                and directly influence how the model learns from data.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Key Insight:</strong> Well-tuned hyperparameters balance bias and
+                variance, helping the model avoid both underfitting and overfitting.
+            </div>
+
+            <p><strong>Examples of Hyperparameters:</strong></p>
+            <ul style="margin-left:1.5rem; color:#d0d0e8;">
+                <li>Learning rate in Gradient Descent</li>
+                <li>Number of neighbors (k) in k-NN</li>
+                <li>Tree depth in Decision Trees</li>
+                <li>Number of trees in Random Forest</li>
+                <li>Regularization strength (λ) in regression</li>
+                <li>Kernel type in SVM</li>
+            </ul>
+
+            <p><strong>Why Hyperparameter Tuning is Important:</strong></p>
+            <ul style="margin-left:1.5rem; color:#d0d0e8;">
+                <li>Improves predictive accuracy</li>
+                <li>Controls model complexity</li>
+                <li>Prevents overfitting and underfitting</li>
+                <li>Ensures stable performance on unseen data</li>
+            </ul>
+
+            <p><strong>Common Hyperparameter Tuning Techniques:</strong></p>
+
+            <table style="width:100%; border-collapse:collapse; margin:1.5rem 0; color:#d0d0e8; text-align:center;">
+                <thead>
+                    <tr style="background: rgba(0,255,200,0.15);">
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Technique</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Description</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Advantages</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Limitations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Grid Search</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">
+                            Exhaustively evaluates all possible hyperparameter combinations.
+                        </td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">
+                            Guarantees optimal result within search space.
+                        </td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">
+                            Computationally expensive.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Random Search</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">
+                            Randomly samples hyperparameter combinations.
+                        </td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">
+                            Faster and more efficient for large spaces.
+                        </td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">
+                            May miss optimal configuration.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><strong>Steps in Hyperparameter Tuning:</strong></p>
+            <ol style="margin-left:1.5rem; color:#d0d0e8;">
+                <li>Select the model and hyperparameters to tune</li>
+                <li>Define the search space</li>
+                <li>Choose an evaluation metric</li>
+                <li>Apply cross-validation</li>
+                <li>Train models using different configurations</li>
+                <li>Select the best performing model</li>
+            </ol>
+
+            <p><strong>Hyperparameter Tuning with Cross-Validation:</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Cross-validation ensures that hyperparameter selection is based on robust
+                performance across multiple data splits rather than a single validation set.
+            </p>
+
+            <p style="margin-top:1.5rem;">
+                <strong>Real-World Example:</strong> In Random Forest, increasing the number
+                of trees improves stability but increases computation time. Hyperparameter
+                tuning helps find the optimal balance between accuracy and efficiency.
+            </p>
+        </div>
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+
+    <div class="divider"></div>
+
+    <!-- Topic 9 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">9</div>
+        <h2>Grid Search and Random Search</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Hyperparameter search strategies</strong> are used to find the best
+                combination of hyperparameters that maximizes model performance.
+                Grid Search and Random Search are two widely used techniques for this purpose.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Goal:</strong> Identify the optimal hyperparameter configuration
+                that balances accuracy, generalization, and computational efficiency.
+            </div>
+
+            <p><strong>Grid Search:</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Grid Search exhaustively evaluates all possible combinations of specified
+                hyperparameter values. Every combination is trained and validated using
+                cross-validation.
+            </p>
+
+            <p><strong>Key Characteristics of Grid Search:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Systematic and exhaustive search</li>
+                <li>Guaranteed to find the best combination within the defined grid</li>
+                <li>Computationally expensive for large search spaces</li>
+            </ul>
+
+            <p><strong>Random Search:</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Random Search selects random combinations of hyperparameters from predefined
+                distributions instead of evaluating every possible combination.
+            </p>
+
+            <p><strong>Key Characteristics of Random Search:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Random sampling of hyperparameter space</li>
+                <li>More efficient for large or high-dimensional spaces</li>
+                <li>Does not guarantee finding the absolute best combination</li>
+            </ul>
+
+            <p><strong>Grid Search vs Random Search:</strong></p>
+
+            <table style="width:100%; border-collapse:collapse; margin:1.5rem 0; color:#d0d0e8; text-align:center;">
+                <thead>
+                    <tr style="background: rgba(0,255,200,0.15);">
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Aspect</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Grid Search</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Random Search</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Search Method</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Exhaustive</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Random Sampling</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Computation Cost</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">High</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Lower</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Scalability</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Poor for large grids</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Good for large spaces</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Optimality</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Guaranteed within grid</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Not guaranteed</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><strong>When to Use Grid Search:</strong></p>
+            <ul style="margin-left:1.5rem; color:#d0d0e8;">
+                <li>Small number of hyperparameters</li>
+                <li>Limited search space</li>
+                <li>When computational resources are sufficient</li>
+            </ul>
+
+            <p><strong>When to Use Random Search:</strong></p>
+            <ul style="margin-left:1.5rem; color:#d0d0e8;">
+                <li>Large or continuous hyperparameter spaces</li>
+                <li>Limited computational budget</li>
+                <li>Need faster approximate solutions</li>
+            </ul>
+
+            <p style="margin-top:1.5rem;">
+                <strong>Practical Insight:</strong> In real-world machine learning projects,
+                Random Search often achieves comparable or better performance than Grid Search
+                with significantly fewer model evaluations.
+            </p>
+        </div>
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+    
+</section>
+    <div class="divider"></div>
+
+
+   <!-- Summary Section -->
+<section class="summary-section">
+    <h2>Unit IV Summary: Key Takeaways</h2>
+
+    <p>
+        Unit IV focuses on evaluating, validating, and optimizing predictive models to
+        ensure reliable performance on unseen data. This unit emphasizes that building
+        a model is only part of the machine learning process—rigorous evaluation and
+        tuning are essential for real-world success.
+    </p>
+
+    <p><strong>Core Learning Outcomes:</strong></p>
+    <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+        <li>
+            Effective model evaluation requires splitting data into training, validation,
+            and testing sets to prevent information leakage and biased performance estimates.
+        </li>
+        <li>
+            Cross-validation techniques such as k-Fold, Stratified k-Fold, and LOOCV
+            provide robust performance estimates and reduce dependence on a single data split.
+        </li>
+        <li>
+            Evaluation metrics including accuracy, precision, recall, F1-score, ROC–AUC,
+            confusion matrix, and classification report help assess models from multiple
+            perspectives beyond simple accuracy.
+        </li>
+        <li>
+            The bias–variance trade-off explains the balance between underfitting and
+            overfitting, guiding model complexity decisions.
+        </li>
+        <li>
+            Overfitting occurs when a model memorizes training data and fails to generalize,
+            requiring techniques such as regularization, cross-validation, and ensemble methods.
+        </li>
+        <li>
+            Hyperparameter tuning plays a critical role in improving model performance by
+            selecting optimal configurations before training.
+        </li>
+        <li>
+            Grid Search and Random Search provide systematic and efficient approaches to
+            hyperparameter optimization, each suited to different problem scales.
+        </li>
+    </ul>
+
+    <p style="margin-top: 2rem;">
+        <strong>Next Steps:</strong> In the next unit, focus will shift toward advanced
+        modeling techniques, real-world deployment considerations, and hands-on
+        implementation using industry-standard machine learning tools and workflows.
+        Mastery of evaluation and tuning techniques prepares you to build models that are
+        accurate, stable, and production-ready.
+    </p>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2024 Predictive Analytics Academy. All rights reserved.</p>
+    <p>Empowering data-driven decisions through structured learning.</p>
+    <p>
+        Academic Use Only | Faculty Access | Contact: info@pa-academy.edu
+    </p>
+</footer>
+
+
+    <script>
+        // Smooth scroll behavior for navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const section = document.querySelector(href);
+                    if (section) {
+                        section.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Add scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.topic-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Disable right-click and certain key combinations
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('keydown', function (event) {
+            // Disable F12
+            if (event.keyCode === 123) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+Shift+I
+            if (event.ctrlKey && event.shiftKey && event.keyCode === 73) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+U
+            if (event.ctrlKey && event.keyCode === 85) {
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

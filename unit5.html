@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIT IV – Model Evaluation and Validation | Predictive Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f23 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 200, 0.2);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 255, 200, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00ffc8;
+            text-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: #b0b0e0;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00ffc8, #0099ff);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00ffc8;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(0, 255, 200, 0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 80%, rgba(0, 153, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 50%;
+            z-index: 2;
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #00ffc8;
+            text-shadow: 0 0 20px rgba(0, 255, 200, 0.6);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #b0b0e0;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-visual {
+            max-width: 45%;
+            height: 500px;
+            position: relative;
+            z-index: 2;
+            animation: slideInRight 0.8s ease;
+        }
+
+        .neural-animation {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.1), rgba(0, 153, 255, 0.1));
+            border-radius: 20px;
+            border: 2px solid rgba(0, 255, 200, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            animation: pulse 3s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(0, 255, 200, 0.2), inset 0 0 40px rgba(0, 255, 200, 0.05);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 40px rgba(0, 255, 200, 0.2), inset 0 0 40px rgba(0, 255, 200, 0.05);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 0 60px rgba(0, 255, 200, 0.4), inset 0 0 60px rgba(0, 255, 200, 0.1);
+            }
+        }
+
+        /* Syllabus Section */
+        .syllabus-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #00ffc8;
+            text-shadow: 0 0 15px rgba(0, 255, 200, 0.5);
+            margin-bottom: 3rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .syllabus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .syllabus-card {
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.05) 0%, rgba(0, 153, 255, 0.05) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .syllabus-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .syllabus-card:hover {
+            border-color: rgba(0, 255, 200, 0.5);
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.2);
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.1) 0%, rgba(0, 153, 255, 0.1) 100%);
+        }
+
+        .syllabus-card:hover::before {
+            left: 100%;
+        }
+
+        .syllabus-card h3 {
+            color: #00ffc8;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .syllabus-card p {
+            color: #a0a0c0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Topic Section */
+        .topic-section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, rgba(15, 25, 60, 0.8) 0%, rgba(25, 15, 60, 0.8) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 255, 200, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 255, 200, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .topic-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .topic-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00ffc8, #0099ff);
+            color: #0a0e27;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .topic-card h2 {
+            font-size: 2rem;
+            color: #00ffc8;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(0, 255, 200, 0.4);
+        }
+
+        .topic-content {
+            color: #d0d0e8;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .topic-content p {
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box {
+            background: rgba(0, 255, 200, 0.05);
+            border-left: 4px solid #00ffc8;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            color: #b0d0e8;
+        }
+
+        .video-container {
+            margin-top: 2rem;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 255, 200, 0.15);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .divider {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.5), transparent);
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '◆';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #00ffc8;
+            font-size: 1rem;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f23 100%);
+            padding: 0 1rem;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.08) 0%, rgba(0, 153, 255, 0.08) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 20px;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .summary-section h2 {
+            font-size: 2rem;
+            color: #00ffc8;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .summary-section p {
+            color: #d0d0e8;
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 1px solid rgba(0, 255, 200, 0.2);
+            padding: 2rem;
+            text-align: center;
+            color: #a0a0c0;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .hero-content,
+            .hero-visual {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav a {
+                margin: 0 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .topic-card {
+                padding: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">PA Academy</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="syllabus.html">Syllabus</a>
+            <a href="learning-path.html">Learning Path</a>
+            <a href="assessment.html">Assessment</a>
+            <a href="faculty-login.html">Faculty Login</a>
+        </nav>
+    </header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>UNIT V – Advanced Topics and Applications</h1>
+
+        <p class="subtitle">
+            From Ensemble Models to Real-World Predictive Systems
+        </p>
+
+        <p style="color: #a0a0c0; margin-bottom: 2rem;">
+            This unit explores advanced predictive analytics techniques including ensemble
+            learning, time series forecasting, and deep learning models. It also highlights
+            real-world applications across industries, ethical considerations, and the
+            process of building and deploying end-to-end predictive systems.
+        </p>
+
+        <p style="color: #8fa4ff;">
+            Focus areas include <strong>Bagging & Boosting</strong>,
+            <strong>ARIMA & Prophet</strong>, <strong>ANNs & LSTM</strong>,
+            and <strong>industry-scale deployment</strong>.
+        </p>
+    </div>
+
+    <div class="hero-visual">
+        <div class="neural-animation">🚀</div>
+    </div>
+</section>
+
+
+
+
+    <!-- Syllabus Section -->
+<!-- Syllabus Section -->
+<section class="syllabus-section" id="syllabus">
+    <h2 class="section-title">Unit V Syllabus Overview</h2>
+
+    <div class="syllabus-grid">
+        <div class="syllabus-card">
+            <h3>🧩 Ensemble Learning</h3>
+            <p>Combining multiple models using Bagging and Boosting techniques to improve accuracy and stability.</p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>⚡ Boosting Algorithms</h3>
+            <p>AdaBoost and XGBoost for sequential learning and error reduction.</p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>📊 Time Series Forecasting</h3>
+            <p>ARIMA and Facebook Prophet for trend-based and seasonal forecasting.</p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>🧠 Deep Learning Models</h3>
+            <p>Artificial Neural Networks (ANNs) and LSTM for complex predictive tasks.</p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>🌐 Industry Applications</h3>
+            <p>Use of predictive analytics in IoT, retail, and healthcare domains.</p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>🔒 Ethics & Privacy</h3>
+            <p>Responsible AI, data privacy, bias, and compliance considerations.</p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>🚀 End-to-End Systems</h3>
+            <p>Building, deploying, and monitoring predictive analytics pipelines.</p>
+        </div>
+    </div>
+</section>
+
+
+
+
+    <div class="divider"></div>
+
+   <!-- Topic 1 -->
+<!-- Topic 1 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">1</div>
+        <h2>Ensemble Learning: Bagging and Boosting</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Ensemble Learning</strong> is an advanced predictive modeling technique
+                that combines the predictions of multiple individual models (called
+                <em>base learners</em>) to produce a single, more accurate and robust prediction.
+            </p>
+
+            <p>
+                Instead of relying on one model, ensemble methods leverage the idea that
+                a group of diverse models can compensate for each other’s weaknesses.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Fundamental Principle:</strong> A collection of weak or moderately
+                accurate models can outperform a single strong model when combined properly.
+            </div>
+
+            <p><strong>Why Ensemble Learning Works:</strong></p>
+            <ul style="margin-left:1.5rem; color:#d0d0e8;">
+                <li>Reduces model variance and/or bias</li>
+                <li>Improves generalization on unseen data</li>
+                <li>Minimizes the impact of noisy or biased datasets</li>
+                <li>Provides more stable and reliable predictions</li>
+            </ul>
+
+            <p><strong>Major Types of Ensemble Learning:</strong></p>
+
+            <p style="margin-top:1rem;"><strong>1. Bagging (Bootstrap Aggregating)</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Bagging is an ensemble technique where multiple models are trained
+                <strong>independently</strong> on different random subsets of the training data
+                generated using bootstrap sampling (sampling with replacement).
+            </p>
+
+            <p><strong>How Bagging Works:</strong></p>
+            <ol style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Create multiple random bootstrap samples from the original dataset</li>
+                <li>Train a separate model on each sample</li>
+                <li>Combine predictions using averaging (regression) or majority voting (classification)</li>
+            </ol>
+
+            <p><strong>Key Characteristics of Bagging:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Models are trained in parallel</li>
+                <li>Primarily reduces <strong>variance</strong></li>
+                <li>Works best with high-variance models</li>
+            </ul>
+
+            <p>
+                <strong>Popular Example:</strong> <em>Random Forest</em> is a classic bagging-based
+                ensemble that combines multiple decision trees to produce accurate and stable predictions.
+            </p>
+
+            <p style="margin-top:1.5rem;"><strong>2. Boosting</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Boosting is an ensemble technique where models are trained
+                <strong>sequentially</strong>, and each new model focuses on correcting the
+                errors made by the previous models.
+            </p>
+
+            <p><strong>How Boosting Works:</strong></p>
+            <ol style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Train an initial weak learner on the dataset</li>
+                <li>Increase importance (weight) of misclassified data points</li>
+                <li>Train the next model focusing more on difficult cases</li>
+                <li>Repeat the process until desired performance is achieved</li>
+                <li>Combine predictions using weighted voting or aggregation</li>
+            </ol>
+
+            <p><strong>Key Characteristics of Boosting:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Models are trained sequentially</li>
+                <li>Reduces both <strong>bias and variance</strong></li>
+                <li>Highly effective for improving weak learners</li>
+            </ul>
+
+            <p>
+                <strong>Popular Boosting Algorithms:</strong> AdaBoost, Gradient Boosting,
+                and XGBoost.
+            </p>
+
+            <p><strong>Bagging vs Boosting:</strong></p>
+
+            <table style="width:100%; border-collapse:collapse; margin:1.5rem 0; color:#d0d0e8; text-align:center;">
+                <thead>
+                    <tr style="background: rgba(0,255,200,0.15);">
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Aspect</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Bagging</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Boosting</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Training Style</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Parallel</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Sequential</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Main Goal</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Reduce Variance</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Reduce Bias</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Sensitivity to Noise</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Low</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">High</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="margin-top:1.5rem;">
+                <strong>Real-World Example:</strong> In credit risk prediction, ensemble models
+                combine multiple decision trees to accurately identify risky customers while
+                reducing false approvals and improving financial stability.
+            </p>
+        </div>
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+
+    <div class="divider"></div>
+
+
+   
+      <!-- Topic 2 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">2</div>
+        <h2>Boosting Algorithms: AdaBoost and XGBoost</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Boosting</strong> is an ensemble learning technique designed to convert
+                weak learners into a strong predictive model by training models sequentially.
+                Each new model focuses on correcting the errors made by previous models.
+            </p>
+
+            <p>
+                Boosting is especially effective when individual models perform only slightly
+                better than random guessing.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Key Insight:</strong> Boosting reduces prediction error by
+                emphasizing hard-to-classify data points.
+            </div>
+
+            <!-- AdaBoost -->
+            <p><strong>1. AdaBoost (Adaptive Boosting)</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                AdaBoost is one of the earliest and most influential boosting algorithms.
+                It adapts to the mistakes of previous models by assigning higher weights
+                to misclassified training samples.
+            </p>
+
+            <p><strong>How AdaBoost Works:</strong></p>
+            <ol style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Initialize equal weights for all training samples</li>
+                <li>Train a weak learner (often a decision stump)</li>
+                <li>Increase weights of misclassified samples</li>
+                <li>Train the next learner focusing more on difficult samples</li>
+                <li>Repeat for multiple iterations</li>
+                <li>Combine all learners using weighted voting</li>
+            </ol>
+
+            <p><strong>Key Characteristics of AdaBoost:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Sequential training of weak learners</li>
+                <li>Highly sensitive to noisy data and outliers</li>
+                <li>Works well with simple base models</li>
+            </ul>
+
+            <p>
+                <strong>Typical Use Cases:</strong> Face detection, text classification,
+                and early-stage predictive systems.
+            </p>
+
+            <!-- XGBoost -->
+            <p style="margin-top:1.5rem;"><strong>2. XGBoost (Extreme Gradient Boosting)</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                XGBoost is a powerful and optimized gradient boosting framework designed
+                for speed, scalability, and performance. It is widely used in industry
+                and competitive data science.
+            </p>
+
+            <p><strong>How XGBoost Works:</strong></p>
+            <ol style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Initialize predictions with a base model</li>
+                <li>Compute residual errors using gradient descent</li>
+                <li>Train a decision tree to correct residuals</li>
+                <li>Apply regularization to prevent overfitting</li>
+                <li>Repeat until convergence or maximum trees</li>
+            </ol>
+
+            <p><strong>Key Features of XGBoost:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>L1 and L2 regularization support</li>
+                <li>Parallel tree construction</li>
+                <li>Built-in handling of missing values</li>
+                <li>Early stopping for better generalization</li>
+            </ul>
+
+            <p>
+                <strong>Typical Use Cases:</strong> Fraud detection, credit scoring,
+                ranking systems, and large-scale predictive analytics.
+            </p>
+
+            <!-- Comparison Table -->
+            <p><strong>AdaBoost vs XGBoost:</strong></p>
+
+            <table style="width:100%; border-collapse:collapse; margin:1.5rem 0; color:#d0d0e8; text-align:center;">
+                <thead>
+                    <tr style="background: rgba(0,255,200,0.15);">
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Aspect</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">AdaBoost</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">XGBoost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Base Learners</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Decision Stumps</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Decision Trees</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Regularization</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Not Supported</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">L1 & L2</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Speed & Scalability</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Moderate</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Very High</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Noise Handling</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Sensitive</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Robust</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="margin-top:1.5rem;">
+                <strong>Practical Insight:</strong> AdaBoost is suitable for clean datasets
+                with simple patterns, while XGBoost excels in large, noisy, and complex
+                real-world datasets requiring high predictive performance.
+            </p>
+        </div>
+
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+
+
+    <div class="divider"></div>
+   <!-- Topic 3 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">3</div>
+        <h2>Predictive Analytics with Time Series: ARIMA and Prophet</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Time Series Analysis</strong> deals with data collected sequentially
+                over time. Unlike traditional predictive models, time series models take
+                temporal order into account, making them suitable for forecasting future values.
+            </p>
+
+            <p>
+                Time series forecasting is widely used in demand forecasting, stock price
+                prediction, weather forecasting, sales analysis, and resource planning.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Core Concept:</strong> Past patterns such as trend, seasonality,
+                and cyclic behavior are used to predict future values.
+            </div>
+
+            <p><strong>Components of Time Series:</strong></p>
+            <ul style="margin-left:1.5rem; color:#d0d0e8;">
+                <li><strong>Trend:</strong> Long-term upward or downward movement</li>
+                <li><strong>Seasonality:</strong> Repeating patterns over fixed periods</li>
+                <li><strong>Cyclic:</strong> Irregular long-term fluctuations</li>
+                <li><strong>Noise:</strong> Random variation</li>
+            </ul>
+
+            <!-- ARIMA -->
+            <p style="margin-top:1.5rem;"><strong>1. ARIMA (AutoRegressive Integrated Moving Average)</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                ARIMA is a classical statistical model used for time series forecasting.
+                It combines three components to model different temporal dependencies.
+            </p>
+
+            <p><strong>ARIMA Components:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li><strong>AR (AutoRegressive):</strong> Uses past values to predict current value</li>
+                <li><strong>I (Integrated):</strong> Differencing to make the series stationary</li>
+                <li><strong>MA (Moving Average):</strong> Uses past forecast errors</li>
+            </ul>
+
+            <p>
+                ARIMA is best suited for univariate time series with strong temporal correlation
+                and relatively stable patterns.
+            </p>
+
+            <p><strong>Limitations of ARIMA:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Requires stationarity</li>
+                <li>Struggles with complex seasonality</li>
+                <li>Manual parameter tuning (p, d, q)</li>
+            </ul>
+
+            <!-- Prophet -->
+            <p style="margin-top:1.5rem;"><strong>2. Prophet</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Prophet is a modern time series forecasting tool developed by Facebook
+                (Meta) that is designed for simplicity and robustness.
+            </p>
+
+            <p><strong>Key Features of Prophet:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Automatically handles trend and seasonality</li>
+                <li>Handles missing data and outliers</li>
+                <li>Supports holiday and event effects</li>
+                <li>Minimal parameter tuning required</li>
+            </ul>
+
+            <p>
+                Prophet is especially useful for business forecasting problems such as
+                sales prediction, website traffic forecasting, and capacity planning.
+            </p>
+
+            <p><strong>ARIMA vs Prophet:</strong></p>
+
+            <table style="width:100%; border-collapse:collapse; margin:1.5rem 0; color:#d0d0e8; text-align:center;">
+                <thead>
+                    <tr style="background: rgba(0,255,200,0.15);">
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Aspect</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">ARIMA</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Prophet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Model Type</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Statistical</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Additive Model</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Seasonality</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Manual</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Automatic</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Ease of Use</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Moderate</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">High</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="margin-top:1.5rem;">
+                <strong>Real-World Example:</strong> Retail companies use Prophet to forecast
+                sales during festive seasons, while ARIMA is commonly applied in stock
+                price and economic time series forecasting.
+            </p>
+        </div>
+
+        <!-- Video Section -->
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+    </div>
+</section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 4 -->
+<!-- Topic 4 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">4</div>
+        <h2>Deep Learning for Predictive Modeling: ANN and LSTM</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Deep Learning</strong> is a subset of machine learning that uses
+                multi-layered neural networks to automatically learn complex patterns
+                and representations from large volumes of data.
+            </p>
+
+            <p>
+                Unlike traditional machine learning algorithms, deep learning models
+                can capture highly non-linear relationships and are particularly effective
+                when dealing with unstructured data such as images, text, audio, and
+                sequential time-series data.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Core Idea:</strong> Deep learning models mimic the way the human
+                brain processes information by learning hierarchical feature representations
+                through multiple layers.
+            </div>
+
+            <!-- ANN -->
+            <p style="margin-top:1.5rem;"><strong>1. Artificial Neural Networks (ANN)</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                An Artificial Neural Network (ANN) is composed of interconnected processing
+                units called neurons, organized into layers. Each neuron applies a weighted
+                sum followed by an activation function to produce an output.
+            </p>
+
+            <p><strong>Structure of ANN:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li><strong>Input Layer:</strong> Receives raw input features</li>
+                <li><strong>Hidden Layers:</strong> Perform feature transformation and learning</li>
+                <li><strong>Output Layer:</strong> Produces final predictions</li>
+            </ul>
+
+            <p><strong>Key Characteristics of ANN:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Capable of modeling complex non-linear relationships</li>
+                <li>Uses activation functions such as ReLU, Sigmoid, and Tanh</li>
+                <li>Trained using backpropagation and gradient descent</li>
+            </ul>
+
+            <p>
+                <strong>Applications of ANN:</strong> Credit scoring, image recognition,
+                customer churn prediction, fraud detection, and demand forecasting.
+            </p>
+
+            <!-- LSTM -->
+            <p style="margin-top:1.5rem;"><strong>2. Long Short-Term Memory (LSTM)</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                LSTM is a specialized type of Recurrent Neural Network (RNN) designed
+                to handle sequential and time-dependent data by remembering information
+                over long time intervals.
+            </p>
+
+            <p>
+                Traditional RNNs suffer from the <strong>vanishing gradient problem</strong>,
+                which limits their ability to learn long-term dependencies. LSTM overcomes
+                this limitation using a memory cell and gating mechanisms.
+            </p>
+
+            <p><strong>Key Components of LSTM:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li><strong>Forget Gate:</strong> Decides what information to discard</li>
+                <li><strong>Input Gate:</strong> Determines what new information to store</li>
+                <li><strong>Cell State:</strong> Maintains long-term memory</li>
+                <li><strong>Output Gate:</strong> Produces the output for the current time step</li>
+            </ul>
+
+            <p><strong>Why LSTM is Powerful:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Captures long-term temporal dependencies</li>
+                <li>Handles sequential patterns effectively</li>
+                <li>Robust to noise in time-series data</li>
+            </ul>
+
+            <p>
+                <strong>Applications of LSTM:</strong> Stock price prediction, weather
+                forecasting, speech recognition, machine translation, and IoT sensor data analysis.
+            </p>
+
+            <p><strong>ANN vs LSTM:</strong></p>
+
+            <table style="width:100%; border-collapse:collapse; margin:1.5rem 0; color:#d0d0e8; text-align:center;">
+                <thead>
+                    <tr style="background: rgba(0,255,200,0.15);">
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Aspect</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">ANN</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">LSTM</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Data Type</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Tabular / Static</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Sequential / Time-Series</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Memory</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">No Memory</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Long-Term Memory</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Complexity</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Moderate</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">High</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="margin-top:1.5rem;">
+                <strong>Practical Insight:</strong> ANN models are ideal for structured datasets,
+                while LSTM models are preferred when predictions depend on historical sequences
+                and temporal trends.
+            </p>
+        </div>
+
+        <!-- Video Section -->
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+    </div>
+</section>
+
+
+    <div class="divider"></div>
+
+
+<!-- Topic 5 -->
+<!-- Topic 5 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">5</div>
+        <h2>Use of Predictive Analytics in IoT, Retail, and Healthcare</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Predictive Analytics</strong> plays a critical role in modern industries
+                by transforming raw data into actionable insights. By leveraging historical
+                and real-time data, organizations can anticipate future events, optimize
+                operations, and improve decision-making.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Industry Impact:</strong> Predictive analytics enables proactive
+                decision-making, cost reduction, risk mitigation, and improved customer
+                and patient outcomes across industries.
+            </div>
+
+            <!-- IoT -->
+            <p style="margin-top:1.5rem;"><strong>1. Predictive Analytics in Internet of Things (IoT)</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                IoT systems generate massive volumes of sensor data from connected devices.
+                Predictive analytics processes this time-series data to forecast failures,
+                optimize performance, and automate intelligent responses.
+            </p>
+
+            <p><strong>Key Use Cases in IoT:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li><strong>Predictive Maintenance:</strong> Forecast equipment failures before breakdown</li>
+                <li><strong>Anomaly Detection:</strong> Identify abnormal sensor behavior in real-time</li>
+                <li><strong>Energy Optimization:</strong> Predict energy consumption and reduce wastage</li>
+                <li><strong>Smart Cities:</strong> Traffic forecasting, pollution monitoring, and resource planning</li>
+            </ul>
+
+            <p>
+                <strong>Example:</strong> Manufacturing plants use predictive models on sensor
+                data to schedule maintenance before machines fail, reducing downtime and
+                operational costs.
+            </p>
+
+            <!-- Retail -->
+            <p style="margin-top:1.5rem;"><strong>2. Predictive Analytics in Retail</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Retail organizations leverage predictive analytics to understand customer
+                behavior, forecast demand, and personalize shopping experiences.
+            </p>
+
+            <p><strong>Key Use Cases in Retail:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li><strong>Demand Forecasting:</strong> Predict product demand to optimize inventory</li>
+                <li><strong>Customer Churn Prediction:</strong> Identify customers likely to leave</li>
+                <li><strong>Personalized Recommendations:</strong> Suggest products based on past behavior</li>
+                <li><strong>Dynamic Pricing:</strong> Adjust prices based on demand and competition</li>
+                <li><strong>Fraud Detection:</strong> Detect suspicious transactions</li>
+            </ul>
+
+            <p>
+                <strong>Example:</strong> E-commerce platforms like Amazon use predictive
+                analytics to recommend products and optimize warehouse logistics.
+            </p>
+
+            <!-- Healthcare -->
+            <p style="margin-top:1.5rem;"><strong>3. Predictive Analytics in Healthcare</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                In healthcare, predictive analytics improves patient outcomes by analyzing
+                clinical, demographic, and behavioral data to predict health risks and
+                support preventive care.
+            </p>
+
+            <p><strong>Key Use Cases in Healthcare:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li><strong>Disease Prediction:</strong> Identify patients at risk of chronic diseases</li>
+                <li><strong>Hospital Readmission Prediction:</strong> Forecast patient readmission risk</li>
+                <li><strong>Patient Monitoring:</strong> Analyze wearable sensor data for early alerts</li>
+                <li><strong>Medical Imaging Analysis:</strong> Assist in diagnosis using AI models</li>
+                <li><strong>Resource Allocation:</strong> Predict bed occupancy and staff requirements</li>
+            </ul>
+
+            <p>
+                <strong>Example:</strong> Hospitals use predictive models to detect early signs
+                of sepsis and prevent life-threatening complications.
+            </p>
+
+            <p><strong>Cross-Industry Comparison:</strong></p>
+
+            <table style="width:100%; border-collapse:collapse; margin:1.5rem 0; color:#d0d0e8; text-align:center;">
+                <thead>
+                    <tr style="background: rgba(0,255,200,0.15);">
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Industry</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Primary Data</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Key Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">IoT</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Sensor Data</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Reduced Downtime</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Retail</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Customer Transactions</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Higher Revenue</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Healthcare</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Clinical Records</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Improved Patient Outcomes</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="margin-top:1.5rem;">
+                <strong>Key Insight:</strong> Predictive analytics transforms reactive systems
+                into proactive and intelligent systems, enabling industries to anticipate
+                events rather than respond after damage occurs.
+            </p>
+        </div>
+
+        <!-- Video Section -->
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+    </div>
+</section>
+
+
+    <div class="divider"></div>
+
+
+    <!-- Topic 6 -->
+<!-- Topic 6 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">6</div>
+        <h2>Ethics and Privacy in Predictive Analytics</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Ethics and Privacy</strong> are critical considerations in predictive
+                analytics because models often influence high-impact decisions such as
+                credit approval, hiring, healthcare treatment, and law enforcement.
+            </p>
+
+            <p>
+                While predictive analytics offers powerful insights, improper data usage
+                or biased models can cause serious harm, leading to discrimination, loss
+                of trust, and legal consequences.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Core Concern:</strong> Predictive models must be accurate, fair,
+                transparent, and respectful of individual privacy.
+            </div>
+
+            <!-- Data Privacy -->
+            <p style="margin-top:1.5rem;"><strong>1. Data Privacy</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Data privacy refers to the protection of personal and sensitive information
+                collected, stored, and processed by predictive systems.
+            </p>
+
+            <p><strong>Privacy Risks:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Unauthorized data access and breaches</li>
+                <li>Use of personal data without user consent</li>
+                <li>Re-identification of anonymized data</li>
+                <li>Surveillance and excessive data tracking</li>
+            </ul>
+
+            <p><strong>Privacy Protection Techniques:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Data anonymization and pseudonymization</li>
+                <li>Encryption of data at rest and in transit</li>
+                <li>Access control and role-based permissions</li>
+                <li>Data minimization (collect only necessary data)</li>
+            </ul>
+
+            <!-- Ethical Issues -->
+            <p style="margin-top:1.5rem;"><strong>2. Ethical Challenges in Predictive Analytics</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Ethical issues arise when predictive models produce unfair or harmful
+                outcomes due to biased data or opaque decision-making processes.
+            </p>
+
+            <p><strong>Common Ethical Concerns:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li><strong>Bias and Discrimination:</strong> Models reflecting historical bias</li>
+                <li><strong>Unfair Decisions:</strong> Unequal treatment of individuals</li>
+                <li><strong>Lack of Transparency:</strong> Black-box decision systems</li>
+                <li><strong>Accountability:</strong> Unclear responsibility for model outcomes</li>
+            </ul>
+
+            <p>
+                <strong>Example:</strong> A hiring algorithm trained on biased historical data
+                may systematically disadvantage certain groups, even without explicit
+                discriminatory features.
+            </p>
+
+            <!-- Fairness -->
+            <p style="margin-top:1.5rem;"><strong>3. Fairness and Bias Mitigation</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Fairness ensures that predictive models treat all individuals and groups
+                equitably, regardless of sensitive attributes such as gender, race, or age.
+            </p>
+
+            <p><strong>Bias Mitigation Strategies:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Diverse and representative training datasets</li>
+                <li>Bias detection metrics and audits</li>
+                <li>Removing proxy variables for sensitive attributes</li>
+                <li>Fairness-aware machine learning algorithms</li>
+            </ul>
+
+            <!-- Transparency -->
+            <p style="margin-top:1.5rem;"><strong>4. Transparency and Explainability</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Transparency involves making model behavior understandable to stakeholders,
+                while explainability provides reasons behind individual predictions.
+            </p>
+
+            <p><strong>Why Explainability Matters:</strong></p>
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Builds user trust</li>
+                <li>Supports regulatory compliance</li>
+                <li>Helps detect bias and errors</li>
+                <li>Enables informed decision-making</li>
+            </ul>
+
+            <p>
+                Techniques such as feature importance, SHAP values, and LIME are commonly
+                used to explain complex predictive models.
+            </p>
+
+            <!-- Regulations -->
+            <p style="margin-top:1.5rem;"><strong>5. Legal and Regulatory Frameworks</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Governments and regulatory bodies have introduced laws to ensure ethical
+                and responsible use of predictive analytics.
+            </p>
+
+            <table style="width:100%; border-collapse:collapse; margin:1.5rem 0; color:#d0d0e8; text-align:center;">
+                <thead>
+                    <tr style="background: rgba(0,255,200,0.15);">
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Regulation</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Focus Area</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">GDPR</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Data privacy and user rights</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">HIPAA</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Healthcare data protection</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">AI Act (EU)</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Responsible AI systems</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="margin-top:1.5rem;">
+                <strong>Final Insight:</strong> Ethical predictive analytics is not optional.
+                Organizations must balance innovation with responsibility to ensure trust,
+                fairness, and long-term sustainability.
+            </p>
+        </div>
+
+        <!-- Video Section -->
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+    </div>
+</section>
+
+
+    <div class="divider"></div>
+
+    <!-- Topic 7 -->
+     <!-- Topic 7 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">7</div>
+        <h2>Building and Deploying End-to-End Predictive Systems</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>An end-to-end predictive system</strong> refers to the complete
+                lifecycle of a predictive analytics solution — from identifying a problem
+                to deploying a trained model into production and continuously monitoring it.
+            </p>
+
+            <p>
+                Successful predictive systems require a combination of data engineering,
+                machine learning, software engineering, and domain expertise.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Core Objective:</strong> Transform raw data into reliable, scalable,
+                and actionable predictions that drive real-world decisions.
+            </div>
+
+            <!-- Step 1 -->
+            <p style="margin-top:1.5rem;"><strong>1. Problem Definition and Business Understanding</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                The first step is to clearly define the business problem and objectives.
+                This ensures that the predictive model solves the right problem and delivers value.
+            </p>
+
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Identify the decision the model will support</li>
+                <li>Define target variable and success metrics</li>
+                <li>Understand constraints (cost, time, regulation)</li>
+            </ul>
+
+            <!-- Step 2 -->
+            <p style="margin-top:1.5rem;"><strong>2. Data Collection and Integration</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Data is collected from multiple sources such as databases, APIs, sensors,
+                logs, and third-party services.
+            </p>
+
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Structured data (tables, transactions)</li>
+                <li>Unstructured data (text, images)</li>
+                <li>Streaming data (IoT sensors, logs)</li>
+            </ul>
+
+            <!-- Step 3 -->
+            <p style="margin-top:1.5rem;"><strong>3. Data Preprocessing and Feature Engineering</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Raw data is cleaned, transformed, and engineered into meaningful features
+                suitable for model training.
+            </p>
+
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Handling missing values and outliers</li>
+                <li>Feature scaling and encoding</li>
+                <li>Feature selection and dimensionality reduction</li>
+            </ul>
+
+            <!-- Step 4 -->
+            <p style="margin-top:1.5rem;"><strong>4. Model Development and Training</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Machine learning or deep learning models are selected and trained using
+                prepared datasets.
+            </p>
+
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Select suitable algorithms (regression, classification, deep learning)</li>
+                <li>Split data into training, validation, and test sets</li>
+                <li>Optimize performance using hyperparameter tuning</li>
+            </ul>
+
+            <!-- Step 5 -->
+            <p style="margin-top:1.5rem;"><strong>5. Model Evaluation and Validation</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Models are evaluated to ensure they generalize well to unseen data and meet
+                business requirements.
+            </p>
+
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Classification metrics (Accuracy, Precision, Recall, F1, ROC-AUC)</li>
+                <li>Regression metrics (MAE, RMSE, R²)</li>
+                <li>Cross-validation and bias analysis</li>
+            </ul>
+
+            <!-- Step 6 -->
+            <p style="margin-top:1.5rem;"><strong>6. Model Deployment</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Deployment makes the trained model accessible to users or applications
+                through production environments.
+            </p>
+
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Deploy as REST APIs or microservices</li>
+                <li>Integrate with web or mobile applications</li>
+                <li>Use cloud platforms (AWS, Azure, GCP)</li>
+            </ul>
+
+            <!-- Step 7 -->
+            <p style="margin-top:1.5rem;"><strong>7. Monitoring, Maintenance, and Retraining</strong></p>
+            <p style="margin-left:1.5rem; color:#b0d0e8;">
+                Predictive systems must be continuously monitored to ensure performance
+                remains stable over time.
+            </p>
+
+            <ul style="margin-left:2.5rem; color:#d0d0e8;">
+                <li>Monitor accuracy and data drift</li>
+                <li>Detect concept drift and model degradation</li>
+                <li>Periodically retrain models with new data</li>
+            </ul>
+
+            <p><strong>End-to-End Workflow Summary:</strong></p>
+
+            <table style="width:100%; border-collapse:collapse; margin:1.5rem 0; color:#d0d0e8; text-align:center;">
+                <thead>
+                    <tr style="background: rgba(0,255,200,0.15);">
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Stage</th>
+                        <th style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Outcome</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Data Preparation</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Clean, usable data</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Model Training</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Optimized predictive model</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Deployment</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Real-time predictions</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Monitoring</td>
+                        <td style="border:1px solid rgba(0,255,200,0.3); padding:12px;">Reliable long-term performance</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="margin-top:1.5rem;">
+                <strong>Final Insight:</strong> End-to-end predictive systems bridge the gap
+                between data science and real-world impact. Success depends not only on
+                model accuracy, but also on scalability, ethics, monitoring, and continuous improvement.
+            </p>
+        </div>
+
+        <!-- Video Section -->
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+    </div>
+</section>
+
+    <div class="divider"></div>
+
+
+   <!-- Summary Section -->
+<!-- Summary Section -->
+<section class="summary-section">
+    <h2>Unit V Summary: Key Takeaways</h2>
+
+    <p>
+        Unit V explores advanced predictive analytics techniques and real-world
+        applications that extend beyond traditional modeling approaches. This unit
+        emphasizes how modern predictive systems are built, deployed, governed, and
+        applied responsibly across industries.
+    </p>
+
+    <p><strong>Core Learning Outcomes:</strong></p>
+
+    <ul style="margin-left:1.5rem; color:#d0d0e8;">
+        <li>
+            Ensemble learning techniques such as <strong>bagging</strong> and
+            <strong>boosting</strong> improve prediction accuracy and model robustness
+            by combining multiple learners.
+        </li>
+        <li>
+            Time series forecasting methods including <strong>ARIMA</strong> and
+            <strong>Prophet</strong> enable reliable prediction of future values by
+            capturing trends and seasonal patterns.
+        </li>
+        <li>
+            Deep learning models such as <strong>ANNs</strong> and
+            <strong>LSTM networks</strong> handle complex, non-linear, and sequential
+            data for high-impact predictive tasks.
+        </li>
+        <li>
+            Predictive analytics drives intelligent decision-making in
+            <strong>IoT</strong>, <strong>retail</strong>, and
+            <strong>healthcare</strong> by enabling proactive interventions.
+        </li>
+        <li>
+            Ethical considerations including <strong>privacy</strong>,
+            <strong>fairness</strong>, <strong>transparency</strong>, and
+            <strong>regulatory compliance</strong> are essential for responsible AI
+            adoption.
+        </li>
+        <li>
+            Building <strong>end-to-end predictive systems</strong> requires integration
+            of data engineering, model development, deployment, monitoring, and continuous
+            improvement practices.
+        </li>
+    </ul>
+
+    <p style="margin-top:2rem;">
+        <strong>Outcome:</strong> By completing this unit, learners gain the ability to
+        design, implement, deploy, and evaluate advanced predictive analytics solutions
+        that are accurate, scalable, ethical, and aligned with real-world business needs.
+    </p>
+
+    <p style="margin-top:1.5rem;">
+        <strong>Course Completion Insight:</strong> Mastery of predictive analytics
+        equips students with industry-ready skills for data science, machine learning,
+        and AI-driven decision-making roles.
+    </p>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2024 Predictive Analytics Academy. All rights reserved.</p>
+    <p>
+        Empowering students with advanced data-driven intelligence and real-world
+        predictive modeling skills.
+    </p>
+    <p>
+        For academic or faculty inquiries:
+        <strong>faculty@pa-academy.edu</strong> |
+        Contact:
+        <strong>info@pa-academy.edu</strong>
+    </p>
+</footer>
+
+
+
+    <script>
+        // Smooth scroll behavior for navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const section = document.querySelector(href);
+                    if (section) {
+                        section.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Add scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.topic-card').forEach(card => {
+            observer.observe(card);
+        });
+        // Disable right-click and certain key combinations
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('keydown', function (event) {
+            // Disable F12
+            if (event.keyCode === 123) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+Shift+I
+            if (event.ctrlKey && event.shiftKey && event.keyCode === 73) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+U
+            if (event.ctrlKey && event.keyCode === 85) {
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

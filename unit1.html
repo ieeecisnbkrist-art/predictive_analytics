@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIT I – Introduction to Predictive Analytics | Predictive Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f23 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 200, 0.2);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 255, 200, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00ffc8;
+            text-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: #b0b0e0;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00ffc8, #0099ff);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00ffc8;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(0, 255, 200, 0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 80%, rgba(0, 153, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 50%;
+            z-index: 2;
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #00ffc8;
+            text-shadow: 0 0 20px rgba(0, 255, 200, 0.6);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #b0b0e0;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-visual {
+            max-width: 45%;
+            height: 500px;
+            position: relative;
+            z-index: 2;
+            animation: slideInRight 0.8s ease;
+        }
+
+        .neural-animation {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.1), rgba(0, 153, 255, 0.1));
+            border-radius: 20px;
+            border: 2px solid rgba(0, 255, 200, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            animation: pulse 3s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(0, 255, 200, 0.2), inset 0 0 40px rgba(0, 255, 200, 0.05);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 40px rgba(0, 255, 200, 0.2), inset 0 0 40px rgba(0, 255, 200, 0.05);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 0 60px rgba(0, 255, 200, 0.4), inset 0 0 60px rgba(0, 255, 200, 0.1);
+            }
+        }
+
+        /* Syllabus Section */
+        .syllabus-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #00ffc8;
+            text-shadow: 0 0 15px rgba(0, 255, 200, 0.5);
+            margin-bottom: 3rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .syllabus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .syllabus-card {
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.05) 0%, rgba(0, 153, 255, 0.05) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .syllabus-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .syllabus-card:hover {
+            border-color: rgba(0, 255, 200, 0.5);
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.2);
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.1) 0%, rgba(0, 153, 255, 0.1) 100%);
+        }
+
+        .syllabus-card:hover::before {
+            left: 100%;
+        }
+
+        .syllabus-card h3 {
+            color: #00ffc8;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .syllabus-card p {
+            color: #a0a0c0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Topic Section */
+        .topic-section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, rgba(15, 25, 60, 0.8) 0%, rgba(25, 15, 60, 0.8) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 255, 200, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 255, 200, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .topic-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .topic-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00ffc8, #0099ff);
+            color: #0a0e27;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .topic-card h2 {
+            font-size: 2rem;
+            color: #00ffc8;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(0, 255, 200, 0.4);
+        }
+
+        .topic-content {
+            color: #d0d0e8;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .topic-content p {
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box {
+            background: rgba(0, 255, 200, 0.05);
+            border-left: 4px solid #00ffc8;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            color: #b0d0e8;
+        }
+
+        .video-container {
+            margin-top: 2rem;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 255, 200, 0.15);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .divider {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.5), transparent);
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '◆';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #00ffc8;
+            font-size: 1rem;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f23 100%);
+            padding: 0 1rem;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.08) 0%, rgba(0, 153, 255, 0.08) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 20px;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .summary-section h2 {
+            font-size: 2rem;
+            color: #00ffc8;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .summary-section p {
+            color: #d0d0e8;
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 1px solid rgba(0, 255, 200, 0.2);
+            padding: 2rem;
+            text-align: center;
+            color: #a0a0c0;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .hero-content,
+            .hero-visual {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav a {
+                margin: 0 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .topic-card {
+                padding: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">PA Academy</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="syllabus.html">Syllabus</a>
+            <a href="learning-path.html">Learning Path</a>
+            <a href="assessment.html">Assessment</a>
+            <a href="faculty-login.html">Faculty Login</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>UNIT I – Introduction to Predictive Analytics</h1>
+            <p class="subtitle">Master the Foundations of Data-Driven Prediction and Business Intelligence</p>
+            <p style="color: #a0a0c0; margin-bottom: 2rem;">
+                Explore the core principles, methodologies, and real-world applications of predictive analytics in today's data-driven world.
+            </p>
+        </div>
+        <div class="hero-visual">
+            <div class="neural-animation">🧠</div>
+        </div>
+    </section>
+
+    <!-- Syllabus Section -->
+    <section class="syllabus-section" id="syllabus">
+        <h2 class="section-title">Unit I Syllabus Overview</h2>
+        <div class="syllabus-grid">
+            <div class="syllabus-card">
+                <h3>📊 Predictive Analytics & BI</h3>
+                <p>Definition, purpose, and distinction between predictive analytics and traditional business intelligence approaches.</p>
+            </div>
+            <div class="syllabus-card">
+                <h3>📈 Evolution of Analytics</h3>
+                <p>Progression through descriptive, diagnostic, predictive, and prescriptive analytics with practical examples.</p>
+            </div>
+            <div class="syllabus-card">
+                <h3>🎯 Predictive Model Types</h3>
+                <p>Classification, regression, and time-series forecasting models with conceptual foundations and use cases.</p>
+            </div>
+            <div class="syllabus-card">
+                <h3>🔗 Supervised Learning</h3>
+                <p>Labeled data paradigms, training methodologies, and practical applications in prediction tasks.</p>
+            </div>
+            <div class="syllabus-card">
+                <h3>🔍 Unsupervised Learning</h3>
+                <p>Pattern discovery, clustering techniques, and insights extraction from unlabeled data.</p>
+            </div>
+            <div class="syllabus-card">
+                <h3>⚙️ Modeling Workflow</h3>
+                <p>End-to-end process from problem definition through deployment and performance monitoring.</p>
+            </div>
+            <div class="syllabus-card">
+                <h3>💼 Real-World Applications</h3>
+                <p>Marketing, finance, healthcare, and education sectors leveraging predictive analytics.</p>
+            </div>
+            <div class="syllabus-card">
+                <h3>⚠️ Challenges & Ethics</h3>
+                <p>Data quality, bias mitigation, ethical considerations, and interpretability in predictions.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 1 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">1</div>
+            <h2>Introduction to Predictive Analytics and Business Intelligence</h2>
+            <div class="topic-content">
+                <p><strong>Definition:</strong> Predictive Analytics is the practice of extracting information from existing datasets to identify patterns, trends, and relationships that can predict future outcomes with statistical confidence. It employs advanced mathematical and machine learning techniques to analyze historical data and forecast what is likely to occur in the future.</p>
+
+                <p><strong>Business Intelligence (BI)</strong> traditionally focuses on descriptive analysis—what happened and why it happened. In contrast, predictive analytics answers forward-looking questions: what will happen and what actions should be taken.</p>
+
+                <div class="highlight-box">
+                    <strong>Key Distinction:</strong> Traditional BI creates dashboards showing past sales, customer behavior, and market trends. Predictive Analytics uses this data to forecast future sales, predict customer churn, and identify market opportunities before competitors do.
+                </div>
+
+                <p><strong>Purpose & Importance:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Competitive Advantage:</strong> Organizations predict market trends and stay ahead of competition.</li>
+                    <li><strong>Risk Management:</strong> Identify potential risks (fraud, defaults, failures) before they occur.</li>
+                    <li><strong>Resource Optimization:</strong> Allocate budgets, inventory, and personnel efficiently based on predictions.</li>
+                    <li><strong>Customer-Centric Strategies:</strong> Tailor marketing, pricing, and services based on predicted customer behavior.</li>
+                    <li><strong>Data-Driven Decision Making:</strong> Replace intuition with evidence-based insights for better outcomes.</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>Real-World Example:</strong> Netflix uses predictive analytics to forecast which shows users will watch, enabling content creation decisions. Amazon predicts product demand to optimize inventory placement in warehouses. Banks identify loan default risks by analyzing historical repayment patterns.</p>
+            </div>
+            <div class="video-container">
+    <iframe
+        src="https://www.youtube.com/embed/f1if5sqCS4U"
+        title="Introduction to Predictive Analytics"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+</div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 2 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">2</div>
+            <h2>Evolution of Analytics: The Analytics Maturity Journey</h2>
+            <div class="topic-content">
+                <p>The field of analytics has evolved through four distinct maturity levels, each answering different business questions and requiring increasing analytical sophistication.</p>
+
+                <p><strong>1. Descriptive Analytics – "What Happened?"</strong></p>
+                <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                    Analyzes historical data to understand past performance. Uses dashboards, reports, and summaries. <br>
+                    <em>Example:</em> "Sales increased by 15% this quarter" or "Our top 3 customer segments by revenue are..."
+                </p>
+
+                <p><strong>2. Diagnostic Analytics – "Why Did It Happen?"</strong></p>
+                <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                    Investigates root causes of events by drilling down into data relationships. Employs techniques like correlational analysis. <br>
+                    <em>Example:</em> "Sales increased because we launched a promotional campaign in July, and customer satisfaction improved due to faster delivery times."
+                </p>
+
+                <p><strong>3. Predictive Analytics – "What Will Happen?"</strong></p>
+                <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                    Uses historical patterns to forecast future outcomes. Employs regression, classification, and time-series models. <br>
+                    <em>Example:</em> "Based on historical patterns, we predict Q4 sales will reach $5M, and we forecast a 12% customer churn rate if retention strategies are not implemented."
+                </p>
+
+                <p><strong>4. Prescriptive Analytics – "What Should We Do?"</strong></p>
+                <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                    Goes beyond prediction to recommend specific actions and their expected outcomes. Uses optimization and simulation. <br>
+                    <em>Example:</em> "To achieve $6M in Q4 sales, we recommend increasing marketing spend by 25% in October and November, which should yield a 18% ROI."
+                </p>
+
+                <div class="highlight-box">
+                    <strong>The Progression:</strong> Organizations typically evolve from descriptive (basic reporting) → diagnostic (understanding causation) → predictive (forecasting) → prescriptive (optimization). Each level builds on the previous, with higher maturity requiring more advanced data science expertise and data infrastructure.
+                </div>
+            </div>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/oiMPxVWjVCQ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 3 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">3</div>
+            <h2>Types of Predictive Models</h2>
+            <div class="topic-content">
+                <p>Predictive models fall into three primary categories based on the nature of the problem and target variable.</p>
+
+                <p><strong>A. Classification Models</strong></p>
+                <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                    Predict categorical outcomes (classes/categories). The output is a discrete category, not a continuous value.
+                </p>
+                <ul style="margin-left: 3rem; color: #d0d0e8;">
+                    <li><strong>Binary Classification:</strong> Two possible outcomes (Yes/No, Spam/Not Spam, Approve/Reject)</li>
+                    <li><strong>Multi-Class Classification:</strong> More than two categories (Email as Spam/Promotional/Social/Primary)</li>
+                </ul>
+                <p style="margin-left: 1.5rem; color: #b0d0e8; margin-top: 0.5rem;">
+                    <em>Real-World Examples:</em> Predicting loan approval (approve/reject), email spam detection (spam/not spam), customer churn prediction (likely to churn/retain), disease diagnosis (disease present/absent).
+                </p>
+
+                <p><strong>B. Regression Models</strong></p>
+                <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                    Predict continuous numerical outcomes. The output is a real number within a range.
+                </p>
+                <ul style="margin-left: 3rem; color: #d0d0e8;">
+                    <li><strong>Linear Regression:</strong> Assumes linear relationship between input and output</li>
+                    <li><strong>Multiple Regression:</strong> Multiple input variables predicting a single continuous output</li>
+                    <li><strong>Polynomial Regression:</strong> Captures non-linear relationships</li>
+                </ul>
+                <p style="margin-left: 1.5rem; color: #b0d0e8; margin-top: 0.5rem;">
+                    <em>Real-World Examples:</em> Predicting house prices, estimating monthly revenue, forecasting temperature, predicting patient hospital stay duration, estimating insurance claims amounts.
+                </p>
+
+                <p><strong>C. Time-Series Forecasting</strong></p>
+                <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                    Predicts future values based on historical temporal patterns. Data points are ordered chronologically, and the sequence matters.
+                </p>
+                <ul style="margin-left: 3rem; color: #d0d0e8;">
+                    <li><strong>ARIMA (AutoRegressive Integrated Moving Average):</strong> Captures temporal dependencies</li>
+                    <li><strong>Exponential Smoothing:</strong> Weights recent observations more heavily</li>
+                    <li><strong>LSTM Neural Networks:</strong> Captures long-term dependencies in sequential data</li>
+                </ul>
+                <p style="margin-left: 1.5rem; color: #b0d0e8; margin-top: 0.5rem;">
+                    <em>Real-World Examples:</em> Stock price prediction, weather forecasting, electricity demand prediction, website traffic forecasting, pandemic case projections.
+                </p>
+
+                <div class="highlight-box">
+                    <strong>Model Selection Criteria:</strong> Choose classification when predicting categories, regression for continuous values, and time-series when temporal order is critical and data has sequential dependencies.
+                </div>
+            </div>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/X_vaLSqwF28" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 4 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">4</div>
+            <h2>Supervised Learning: Learning from Labeled Data</h2>
+            <div class="topic-content">
+                <p><strong>Definition:</strong> Supervised learning is a machine learning paradigm where the training data includes both input features and their corresponding correct outputs (labels). The algorithm learns by finding patterns that map inputs to known outputs, enabling it to predict outputs for new, unseen inputs.</p>
+
+                <p><strong>Core Concept:</strong> Imagine learning to identify fruit: if you're shown images of apples, oranges, and bananas with their correct labels, you learn the distinguishing characteristics. Later, you can correctly identify new fruits you haven't seen before. This is supervised learning.</p>
+
+                <p><strong>Key Characteristics:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Labeled Data Requirement:</strong> Training data must include correct answers (ground truth). Creating this requires manual annotation or historical records.</li>
+                    <li><strong>Clear Objective:</strong> The learning target is explicitly defined (e.g., predict house price, classify email as spam).</li>
+                    <li><strong>Measurable Performance:</strong> Model accuracy can be objectively evaluated against known correct answers.</li>
+                    <li><strong>Iterative Refinement:</strong> Models improve as they're trained on more labeled examples.</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>Common Supervised Learning Algorithms:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Logistic Regression:</strong> Binary classification with probability outputs</li>
+                    <li><strong>Decision Trees:</strong> Tree-based decisions for classification and regression</li>
+                    <li><strong>Random Forests:</strong> Ensemble of decision trees for robust predictions</li>
+                    <li><strong>Support Vector Machines (SVM):</strong> Finds optimal decision boundaries</li>
+                    <li><strong>Neural Networks:</strong> Multi-layer networks for complex pattern recognition</li>
+                    <li><strong>Gradient Boosting:</strong> Sequentially improves predictions (XGBoost, LightGBM)</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>Practical Applications:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Email Spam Detection:</strong> Train on labeled emails (spam/not spam) to classify new messages</li>
+                    <li><strong>Credit Scoring:</strong> Historical loan data with outcomes (defaulted/repaid) predicts new applicant credit risk</li>
+                    <li><strong>Medical Diagnosis:</strong> Patient records with confirmed diagnoses help diagnose new patients</li>
+                    <li><strong>Product Recommendation:</strong> User purchase history enables personalized recommendations</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>Advantage:</strong> Supervised learning often achieves high accuracy when labeled data is abundant. <br>
+                    <strong>Challenge:</strong> Requires significant time and cost to acquire labeled data; labels may be subjective or incomplete.
+                </div>
+            </div>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/7w0hBmzkTlA" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 5 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">5</div>
+            <h2>Unsupervised Learning: Discovering Patterns in Unlabeled Data</h2>
+            <div class="topic-content">
+                <p><strong>Definition:</strong> Unsupervised learning discovers hidden patterns and structures in data without predefined labels or target outcomes. The algorithm independently identifies natural groupings, relationships, and patterns without guidance on what to find.</p>
+
+                <p><strong>Core Concept:</strong> Without being told what to look for, unsupervised learning finds meaningful structures. For example, a retailer might discover that customers naturally segment into three groups based on shopping habits—without pre-defining those segments. The algorithm identifies these groups autonomously.</p>
+
+                <p><strong>Primary Objectives:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Clustering:</strong> Group similar data points together without predefined categories</li>
+                    <li><strong>Dimensionality Reduction:</strong> Reduce data complexity while preserving essential information</li>
+                    <li><strong>Pattern Discovery:</strong> Find associations, correlations, and hidden relationships</li>
+                    <li><strong>Anomaly Detection:</strong> Identify unusual or outlier data points</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>Key Clustering Techniques:</strong></p>
+                <p><strong>1. K-Means Clustering</strong></p>
+                <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                    Partitions data into K clusters by minimizing distance within clusters. Simple, fast, widely used. <br>
+                    <em>Use Case:</em> Customer segmentation into distinct groups for targeted marketing.
+                </p>
+
+                <p><strong>2. Hierarchical Clustering</strong></p>
+                <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                    Creates a tree-like hierarchy of clusters at different granularity levels. <br>
+                    <em>Use Case:</em> Taxonomy creation, understanding relationships between data points.
+                </p>
+
+                <p><strong>3. DBSCAN (Density-Based Clustering)</strong></p>
+                <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                    Groups data based on density; can identify outliers. Handles irregular cluster shapes well. <br>
+                    <em>Use Case:</em> Fraud detection, identifying anomalous transaction patterns.
+                </p>
+
+                <p style="margin-top: 1.5rem;"><strong>Practical Applications:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Customer Segmentation:</strong> Identify distinct customer groups for targeted strategies</li>
+                    <li><strong>Gene Sequencing:</strong> Cluster genetic data to identify disease markers</li>
+                    <li><strong>Image Compression:</strong> Reduce colors by clustering similar pixels</li>
+                    <li><strong>Document Classification:</strong> Organize documents by topic without pre-labeled categories</li>
+                    <li><strong>Fraud Detection:</strong> Identify unusual transaction patterns</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>Advantage:</strong> No need for costly labeled data; discovers unexpected insights and patterns. <br>
+                    <strong>Challenge:</strong> Results are harder to validate; requires domain expertise to interpret findings meaningfully.
+                </div>
+            </div>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/oQ1gk7aukxg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 6 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">6</div>
+            <h2>Predictive Modeling Workflow: From Problem to Production</h2>
+            <div class="topic-content">
+                <p><strong>Overview:</strong> Building an effective predictive model is a structured, iterative process. Success depends on rigorous execution at each stage, not just the algorithm selection.</p>
+
+                <p><strong>Stage 1: Problem Definition & Business Understanding</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Clearly articulate the business problem: What decision will the model inform? What outcome should we predict?</li>
+                    <li>Define success metrics: How will we measure model performance? What accuracy level is acceptable?</li>
+                    <li>Understand constraints: Time, budget, data availability, regulatory requirements</li>
+                    <li>Identify stakeholders: Who will use the model? What are their needs?</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>Stage 2: Data Collection & Exploration</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Gather relevant data from all available sources (databases, APIs, sensors, logs)</li>
+                    <li>Conduct exploratory data analysis (EDA): Understand distributions, relationships, correlations</li>
+                    <li>Identify missing data, outliers, and data quality issues</li>
+                    <li>Determine if data volume is sufficient; assess data relevance to the problem</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>Stage 3: Data Preprocessing & Feature Engineering</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Data Cleaning:</strong> Handle missing values, fix data type errors, remove duplicates</li>
+                    <li><strong>Feature Scaling:</strong> Normalize or standardize numeric features for fair algorithm performance</li>
+                    <li><strong>Encoding Categorical Variables:</strong> Convert categories to numeric representations</li>
+                    <li><strong>Feature Engineering:</strong> Create new features from existing ones that better capture predictive signals</li>
+                    <li><strong>Data Splitting:</strong> Divide data into training (70-80%), validation (10-15%), and test (10-15%) sets</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>Stage 4: Model Selection & Training</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Choose appropriate algorithms based on the problem type (classification/regression/clustering)</li>
+                    <li>Train multiple models to compare performance</li>
+                    <li>Tune hyperparameters (e.g., tree depth, learning rate, regularization) using validation data</li>
+                    <li>Consider ensemble methods that combine multiple models for better performance</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>Stage 5: Model Evaluation & Validation</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Classification Models:</strong> Evaluate using accuracy, precision, recall, F1-score, ROC-AUC</li>
+                    <li><strong>Regression Models:</strong> Use MAE (Mean Absolute Error), RMSE (Root Mean Squared Error), R² score</li>
+                    <li><strong>Cross-Validation:</strong> Validate on multiple data splits to ensure generalization</li>
+                    <li><strong>Test on Unseen Data:</strong> Final evaluation on dedicated test set not used in training</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>Stage 6: Deployment & Monitoring</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Integrate the model into production systems (APIs, dashboards, automated workflows)</li>
+                    <li>Monitor prediction accuracy over time as new data arrives</li>
+                    <li>Detect model drift (performance degradation) and retrain when necessary</li>
+                    <li>Log predictions for audit trails and continuous improvement</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>Critical Success Factor:</strong> Most data science projects fail not because of poor algorithms but due to inadequate problem definition, poor data quality, or incomplete business understanding. Invest heavily in the first three stages.
+                </div>
+            </div>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/SRRGKAenyUc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 7 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">7</div>
+            <h2>Applications of Predictive Analytics Across Industries</h2>
+            <div class="topic-content">
+                <p><strong>Predictive analytics has transformed decision-making across virtually every industry. Here are key applications:</strong></p>
+
+                <p><strong>A. Marketing & Customer Experience</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Customer Churn Prediction:</strong> Identify customers likely to leave and initiate retention campaigns before it happens</li>
+                    <li><strong>Lead Scoring:</strong> Prioritize sales efforts on prospects most likely to convert</li>
+                    <li><strong>Product Recommendations:</strong> Predict which products customers will buy and personalize offerings</li>
+                    <li><strong>Campaign Response Prediction:</strong> Forecast which customers will respond to marketing campaigns</li>
+                    <li><strong>Price Optimization:</strong> Predict price elasticity and recommend optimal pricing for maximum revenue</li>
+                </ul>
+                <p style="margin-left: 1.5rem; color: #b0d0e8; margin-top: 0.5rem;">
+                    <em>Impact:</em> Companies increase marketing ROI by 20-40%, reduce customer acquisition costs, and improve customer lifetime value.
+                </p>
+
+                <p style="margin-top: 1.5rem;"><strong>B. Finance & Risk Management</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Credit Risk Assessment:</strong> Predict loan default probability and optimize lending decisions</li>
+                    <li><strong>Fraud Detection:</strong> Identify suspicious transactions in real-time before fraud causes losses</li>
+                    <li><strong>Market Forecasting:</strong> Predict stock prices, commodity prices, and currency movements</li>
+                    <li><strong>Portfolio Risk:</strong> Assess and manage investment portfolio risk exposure</li>
+                    <li><strong>Bankruptcy Prediction:</strong> Forecast company financial distress early for risk mitigation</li>
+                </ul>
+                <p style="margin-left: 1.5rem; color: #b0d0e8; margin-top: 0.5rem;">
+                    <em>Impact:</em> Banks reduce fraud losses by 30-50%, improve loan approval accuracy, and minimize credit risk through better underwriting.
+                </p>
+
+                <p style="margin-top: 1.5rem;"><strong>C. Healthcare & Medicine</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Disease Diagnosis:</strong> Predict disease presence based on symptoms and test results</li>
+                    <li><strong>Patient Risk Stratification:</strong> Identify high-risk patients for preventive interventions</li>
+                    <li><strong>Treatment Response:</strong> Predict how patients will respond to specific treatments for personalized medicine</li>
+                    <li><strong>Hospital Readmission Prevention:</strong> Predict likelihood of readmission and trigger early interventions</li>
+                    <li><strong>Epidemic Forecasting:</strong> Predict disease spread for public health preparedness</li>
+                    <li><strong>Drug Discovery:</strong> Identify promising compounds likely to become effective medications</li>
+                </ul>
+                <p style="margin-left: 1.5rem; color: #b0d0e8; margin-top: 0.5rem;">
+                    <em>Impact:</em> Healthcare providers reduce readmissions by 15-25%, improve treatment outcomes, and enable early disease detection that saves lives.
+                </p>
+
+                <p style="margin-top: 1.5rem;"><strong>D. Education & Student Success</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Student Success Prediction:</strong> Identify at-risk students early so interventions can prevent failure</li>
+                    <li><strong>Course Recommendation:</strong> Suggest courses aligned with student interests and career goals</li>
+                    <li><strong>Dropout Prediction:</strong> Predict which students are likely to drop out and provide targeted support</li>
+                    <li><strong>Aptitude Assessment:</strong> Predict student strengths and suitable career paths</li>
+                    <li><strong>Engagement Prediction:</strong> Identify disengaged students for proactive mentoring</li>
+                </ul>
+                <p style="margin-left: 1.5rem; color: #b0d0e8; margin-top: 0.5rem;">
+                    <em>Impact:</em> Educational institutions improve graduation rates by 10-20%, reduce dropout rates, and better allocate support resources.
+                </p>
+
+                <div class="highlight-box">
+                    <strong>Cross-Industry Insight:</strong> The most valuable applications of predictive analytics identify high-impact events (churn, fraud, disease, dropout) that occur infrequently but carry significant consequences. Organizations that successfully predict these events gain massive competitive and operational advantages.
+                </div>
+            </div>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/SbXTfK266vg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 8 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">8</div>
+            <h2>Challenges and Limitations of Predictive Analytics</h2>
+            <div class="topic-content">
+                <p><strong>While powerful, predictive analytics faces significant challenges that organizations must understand and address:</strong></p>
+
+                <p><strong>1. Data Quality Issues</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Incomplete Data:</strong> Missing values reduce analysis reliability. Estimates suggest 1 in 3 records have missing data in real-world datasets.</li>
+                    <li><strong>Data Inconsistency:</strong> Same information stored differently across systems (e.g., dates in MM/DD/YYYY vs. DD/MM/YYYY)</li>
+                    <li><strong>Duplicates:</strong> Multiple copies of the same record inflate apparent patterns and skew predictions</li>
+                    <li><strong>Outdated Information:</strong> Data that becomes stale loses predictive relevance over time</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>2. Bias and Fairness Concerns</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Historical Bias:</strong> If training data reflects past discrimination, the model perpetuates it (e.g., hiring algorithms learned from historical hiring decisions that favored certain demographics)</li>
+                    <li><strong>Sampling Bias:</strong> Training data doesn't represent the full population (e.g., loan default models trained only on approved loans miss rejected applicants)</li>
+                    <li><strong>Feature Bias:</strong> Proxies for sensitive attributes (e.g., zip code as proxy for race) can perpetuate discrimination indirectly</li>
+                    <li><strong>Algorithmic Fairness:</strong> Different demographic groups may experience systematically different prediction accuracy</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>3. Ethical and Regulatory Challenges</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Privacy Concerns:</strong> Using personal data for predictions raises privacy questions. GDPR and similar regulations restrict data usage.</li>
+                    <li><strong>Explainability Requirements:</strong> Regulations increasingly demand that organizations explain predictions, especially in high-stakes decisions (lending, hiring, criminal justice)</li>
+                    <li><strong>Consent and Transparency:</strong> People may not know their data is used for predictions or how predictions affect them</li>
+                    <li><strong>Accountability:</strong> Who is responsible when a biased prediction causes harm?</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>4. Model Interpretability and Explainability</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Black Box Problem:</strong> Complex models (deep neural networks, ensemble methods) provide predictions but not easily understood reasons</li>
+                    <li><strong>Feature Importance:</strong> Determining which features most influenced a prediction can be difficult</li>
+                    <li><strong>Business Justification:</strong> Stakeholders need understandable explanations, not just accuracy metrics</li>
+                    <li><strong>Counterfactual Explanations:</strong> Users want to know "what would change the prediction?" but this isn't always clear</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>5. Model Drift and Concept Drift</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Model Drift:</strong> As new data arrives, model performance degrades because the distribution changed (e.g., customer behavior post-pandemic differs from pre-pandemic)</li>
+                    <li><strong>Concept Drift:</strong> The underlying relationship between inputs and outputs changes over time</li>
+                    <li><strong>Monitoring Complexity:</strong> Tracking performance degradation requires continuous monitoring infrastructure</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>6. Resource and Expertise Requirements</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Talent Shortage:</strong> Data scientists and machine learning engineers are in short supply and expensive to hire</li>
+                    <li><strong>Infrastructure Costs:</strong> Building and maintaining predictive systems requires significant IT investment</li>
+                    <li><strong>Organizational Readiness:</strong> Success requires cultural change, data governance, and cross-functional collaboration</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>7. Causation vs. Correlation</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Predictive models identify correlations, not causation. A model might predict hospital outcomes based on room color, but painting walls doesn't improve health.</li>
+                    <li>Distinguishing real drivers from spurious correlations requires domain expertise</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>Mitigation Strategies:</strong><br>
+                    • Invest heavily in data quality and governance<br>
+                    • Audit models for bias using diverse test sets<br>
+                    • Use interpretable models when possible; apply explainability techniques for complex models<br>
+                    • Implement continuous monitoring and retraining workflows<br>
+                    • Involve domain experts and stakeholders throughout development<br>
+                    • Establish ethical review processes and compliance mechanisms
+                </div>
+            </div>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/bCNG3xdmuXA" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Summary Section -->
+    <section class="summary-section">
+        <h2>Unit I Summary: Key Takeaways</h2>
+        <p>Predictive Analytics represents a paradigm shift from reactive, historical analysis to proactive, forward-looking decision-making. By combining advanced statistical techniques, machine learning, and domain expertise, organizations unlock competitive advantages across every function—from marketing to operations to risk management.</p>
+
+        <p><strong>Core Learning Outcomes:</strong></p>
+        <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+            <li>Predictive analytics extends beyond traditional BI by forecasting future events, enabling proactive decision-making and resource optimization.</li>
+            <li>Analytics matures through four levels: descriptive (what happened), diagnostic (why), predictive (what will), and prescriptive (what should).</li>
+            <li>Classification, regression, and time-series models serve different prediction needs; selection depends on the target variable type and problem context.</li>
+            <li>Supervised learning achieves high accuracy when labeled data is available; unsupervised learning discovers patterns without labels but requires careful interpretation.</li>
+            <li>Successful predictive modeling demands rigorous execution of a seven-stage workflow, with success determined as much by data quality and problem definition as by algorithm sophistication.</li>
+            <li>Real-world applications span marketing (churn, recommendation), finance (fraud, risk), healthcare (diagnosis, prevention), and education (success, engagement).</li>
+            <li>Challenges including data quality, bias, ethical concerns, interpretability, and model drift must be proactively addressed through governance, monitoring, and responsible AI practices.</li>
+        </ul>
+
+        <p style="margin-top: 2rem;"><strong>Next Steps:</strong> In Unit II, we'll dive deeper into specific algorithms, advanced feature engineering techniques, and practical implementation using leading data science tools. Mastery of these fundamentals prepares you to build sophisticated predictive systems that drive real business value.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Predictive Analytics Academy. All rights reserved.</p>
+        <p>Advancing data-driven decision-making through education and innovation.</p>
+        <p>For faculty inquiries: faculty@pa-academy.edu | Contact: info@pa-academy.edu</p>
+    </footer>
+
+    <script>
+        // Smooth scroll behavior for navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const section = document.querySelector(href);
+                    if (section) {
+                        section.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Add scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.topic-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Disable right-click and certain key combinations
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('keydown', function (event) {
+            // Disable F12
+            if (event.keyCode === 123) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+Shift+I
+            if (event.ctrlKey && event.shiftKey && event.keyCode === 73) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+U
+            if (event.ctrlKey && event.keyCode === 85) {
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

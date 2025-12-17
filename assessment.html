@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Predictive Analytics — Assessment</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+
+<style>
+  :root{
+  --bg-1: #071323;
+  --bg-2: #0b1320;
+  --glass: rgba(255,255,255,0.03);
+  --border-soft: rgba(255,255,255,0.06);
+  --muted: #9aa6b2;
+  --accent: #6ee7b7;
+  --accent-2: #60a5fa;
+  --danger: #ff6b6b;
+  --radius: 14px;
+  --shadow-lg: 0 20px 50px rgba(2,6,23,0.8);
+  --shadow-md: 0 10px 30px rgba(2,6,23,0.6);
+  --font-sans: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+/* Global */
+*{
+  box-sizing:border-box;
+}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  font-family:var(--font-sans);
+  color:#e6eef6;
+  background:
+    radial-gradient(1200px 400px at 10% 10%, rgba(96,165,250,0.04), transparent),
+    radial-gradient(900px 300px at 90% 90%, rgba(110,231,183,0.03), transparent),
+    linear-gradient(180deg,var(--bg-1),var(--bg-2));
+}
+
+.site-wrap{
+  max-width:1280px;
+  margin:20px auto;
+  padding:20px;
+}
+
+/* Header */
+.site-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding:16px 20px;
+  border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0));
+  border:1px solid var(--border-soft);
+  box-shadow:var(--shadow-md);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.logo{
+  width:56px;
+  height:56px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  color:#021226;
+}
+
+.site-title{
+  font-weight:800;
+  font-size:18px;
+}
+
+.site-sub{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.header-nav{
+  display:flex;
+  gap:12px;
+}
+
+.header-nav a{
+  color:var(--muted);
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:600;
+}
+
+.header-nav a.active{
+  color:#fff;
+  background:rgba(255,255,255,0.06);
+}
+
+/* Main container */
+.container{
+  margin-top:20px;
+  padding:24px;
+  border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0));
+  border:1px solid var(--border-soft);
+  box-shadow:var(--shadow-md);
+}
+
+/* Hero */
+.hero{
+  display:flex;
+  gap:30px;
+  align-items:flex-start;
+}
+
+.hero h1{
+  font-size:46px;
+  margin:0;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.lead{
+  margin-top:10px;
+  color:var(--muted);
+  max-width:650px;
+}
+
+/* Card */
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,0.025),rgba(255,255,255,0.01));
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-md);
+}
+
+/* Unit selection */
+.units-grid{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+
+.unit-card{
+  padding:18px;
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.unit-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-lg);
+}
+
+.unit-card.disabled{
+  opacity:.6;
+  pointer-events:none;
+}
+
+/* Student form */
+#studentInfoWrap{
+  display:none;
+  max-width:880px;
+  margin:20px auto;
+}
+
+.student-row{
+  display:flex;
+  gap:12px;
+  margin-bottom:12px;
+}
+
+input,select{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  background:transparent;
+  border:1px solid var(--border-soft);
+  color:#e6eef6;
+  font-size:15px;
+}
+
+/* Buttons */
+.btn{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#021226;
+  padding:12px 16px;
+  border:none;
+  border-radius:10px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.btn.ghost{
+  background:transparent;
+  border:1px solid var(--border-soft);
+  color:var(--muted);
+}
+
+/* Assessment */
+#assessmentWrap{
+  display:none;
+  margin-top:20px;
+}
+
+/* Timer */
+.timer-panel{
+  position:sticky;
+  top:20px;
+  display:flex;
+  justify-content:flex-end;
+  z-index:10;
+}
+
+.timer{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  padding:14px 18px;
+  font-size:18px;
+  font-weight:900;
+  border-radius:14px;
+  background:linear-gradient(180deg,rgba(96,165,250,0.18),rgba(96,165,250,0.06));
+  border:1px solid rgba(96,165,250,0.5);
+  box-shadow:var(--shadow-lg);
+}
+
+/* Question card */
+.q-card{
+  margin-top:22px;
+  padding:26px;
+  border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:var(--shadow-lg);
+}
+
+/* Question title */
+.q-title{
+  font-size:20px;
+  font-weight:900;
+  line-height:1.4;
+  margin-bottom:16px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  padding-bottom:12px;
+}
+
+/* Options — LINE BY LINE, LEFT SIDE */
+.options{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  text-align:left;
+}
+.option input[type="radio"]{
+  display:none;
+}
+/* Option */
+.option{
+  width:100%;
+  display:flex;
+  align-items:flex-start;   /* 🔥 FIX */
+  gap:14px;
+  padding:14px 16px;
+  border-radius:14px;
+  cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,0.025),rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.06);
+  transition:.18s ease;
+}
+
+.option:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-md);
+  border-color:rgba(96,165,250,0.4);
+}
+
+.option::before{
+  content:'';
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,0.4);
+  margin-top:3px;
+  flex-shrink:0;
+}
+
+
+
+/* Selected */
+.option:has(input:checked)::before{
+  background:#6ee7b7;
+  border-color:#6ee7b7;
+  box-shadow:0 0 0 4px rgba(110,231,183,0.25);
+}
+
+.option span{
+  font-size:15px;
+  line-height:1.4;
+}
+
+/* Result */
+#resultWrap{
+  display:none;
+  margin-top:20px;
+  text-align:center;
+}
+
+#resultList{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px 20px;
+}
+
+/* Responsive */
+@media(max-width:900px){
+  .hero{flex-direction:column}
+  .student-row{flex-direction:column}
+  #resultList{grid-template-columns:1fr}
+}
+
+@media(max-width:520px){
+  .hero h1{font-size:34px}
+}
+/* =====================================================
+   GLOBAL RESET + CALM BACKGROUND (UNIT PAGE MATCH)
+===================================================== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+  color:#e0e0e0;
+  overflow-x:hidden;
+
+  /* Clean layered background */
+  background:
+    radial-gradient(circle at 20% 45%, rgba(0,255,200,0.10), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(0,153,255,0.10), transparent 50%),
+    linear-gradient(135deg,#0a0e27 0%,#1a1a3e 55%,#0f0f23 100%);
+}
+
+/* =====================================================
+   HEADER (GLASSMORPHISM – SAME AS UNIT PAGE)
+===================================================== */
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:72px;
+  background:rgba(10,14,39,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(0,255,200,0.25);
+  z-index:1000;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 2rem;
+}
+
+/* Logo */
+header .logo{
+  font-size:1.45rem;
+  font-weight:700;
+  letter-spacing:2px;
+  color:#00ffc8;
+  text-shadow:0 0 8px rgba(0,255,200,0.45);
+}
+
+/* Navigation */
+header nav a{
+  color:#b0b0e0;
+  text-decoration:none;
+  margin:0 1rem;
+  font-weight:500;
+  position:relative;
+  transition:color .25s ease;
+}
+
+header nav a:hover{
+  color:#00ffc8;
+}
+
+/* Active underline glow */
+header nav a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:linear-gradient(90deg,#00ffc8,#0099ff);
+  transition:width .25s ease;
+}
+
+header nav a:hover::after{
+  width:100%;
+}
+
+/* =====================================================
+   PAGE OFFSET (PREVENT CONTENT HIDING UNDER HEADER)
+===================================================== */
+.site-wrap{
+  margin-top:110px;
+}
+</style>
+
+
+</head>
+<body>
+  <div class="site-wrap">
+    <header class="site-header">
+      <div class="brand" aria-label="brand">
+        <div class="logo">PA</div>
+        <div>
+          <div class="site-title">PREDICTIVE ANALYTICS-NBKRIST</div>
+          <div class="site-sub">Assessment • Learning Platform</div>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="learningpath.html">Learning Path</a>
+        <a class="active" href="assessment.html">Assessment</a>
+        <a href="faculty-login.html">Faculty Login</a>
+      </nav>
+    </header>
+
+    <main class="container card">
+      <section class="hero">
+        <div class="hero-left">
+          <h1>Unlock the Power of Predictive Analytics</h1>
+          <p class="lead">Select a unit below to start the assessment. After choosing a unit you will enter student details before the test begins. The assessment UI is enlarged for improved readability.</p>
+        </div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center">
+          <div style="width:360px;height:220px;border-radius:10px;background:linear-gradient(90deg, rgba(96,165,250,0.03), rgba(110,231,183,0.02));border:1px solid rgba(255,255,255,0.02);display:grid;place-items:center;color:var(--muted)">
+            <div style="text-align:center">
+              <div style="font-weight:700;margin-bottom:6px">Assessment UI</div>
+              <div style="font-size:13px">Readable larger layout — timer, questions and controls enlarged</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="unitSelection" style="margin-top:20px">
+        <h2 style="margin:0 0 8px 0">Choose Unit</h2>
+        <p class="muted">Pick one unit. Student details will be collected next.</p>
+
+        <div class="units-grid" id="unitsGrid" aria-live="polite"></div>
+      </section>
+
+      <section id="studentInfoWrap" class="card" aria-hidden="true">
+        <h3 id="selectedUnitTitle" style="margin:0 0 10px 0">Unit</h3>
+        <form id="studentForm">
+          <div class="student-row">
+            <input id="studentName" placeholder="Student Name" required />
+            <input id="studentRoll" placeholder="Roll Number" required />
+          </div>
+          <div class="student-row">
+            <select id="studentBranch" required>
+              <option value="">Select Branch</option>
+              <option>Computer Science</option>
+              <option>Electronics</option>
+              <option>Information Technology</option>
+              <option>Mechanical</option>
+            </select>
+            <div style="display:flex;gap:8px">
+              <button id="confirmStudentBtn" class="btn" type="submit">Lock Details</button>
+              <button id="cancelSelectBtn" type="button" class="btn ghost">Cancel</button>
+            </div>
+          </div>
+          <div class="muted" id="studentStatus"></div>
+        </form>
+      </section>
+
+      <section id="assessmentWrap">
+        <div class="timer-panel">
+          <div class="timer" id="timerPanel" aria-live="polite">
+            <div style="font-size:12px;color:var(--muted)">Unit</div>
+            <div id="timerUnit" style="font-weight:900">-</div>
+            <div style="width:1px;height:22px;background:rgba(255,255,255,0.03)"></div>
+            <div style="font-size:12px;color:var(--muted)">Time</div>
+            <div id="timeDisplay" style="font-weight:900;margin-left:8px;font-size:18px">30:00</div>
+          </div>
+        </div>
+
+        <div id="questionsArea" style="margin-top:18px"></div>
+
+        <div style="margin-top:18px;display:flex;gap:12px">
+          <button id="submitBtn" class="btn">Submit Answers</button>
+          <button id="endEarlyBtn" class="btn ghost">End Early</button>
+        </div>
+      </section>
+
+      <section id="resultWrap" class="card">
+        <h3 style="margin-top:0">Result Summary</h3>
+        <div id="resultList"></div>
+        <div style="margin-top:12px"><button id="retakeBtn" class="btn ghost" style="display:none">Retake</button></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Supabase library (used only to store results; questions are embedded in code) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.27.0/dist/umd/supabase.min.js"></script>
+
+  <script>
+    // GitHub Copilot
+    // Replace SUPABASE_URL and SUPABASE_ANON_KEY with your project values if you want server persistence.
+   
+
+    // Initialize supabase client if keys provided, otherwise run demo-only (no DB writes)
+    const { createClient } = supabase;
+
+    const SUPABASE_URL = "https://qjatcodwcwkcnpcpmlew.supabase.co";
+    const SUPABASE_ANON_KEY =
+      "sb_publishable_pP6_LbZ79WvoPlLniEyuLA_UxA9Y_ZX";
+
+    const supabaseClient = createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    // QUESTIONS are embedded in code only (no DB). Modify here to change questions.
+    const QUESTIONS = {
+      1: [
+        { id: 1, q: "Which of the following is a supervised learning method?", opts: ["K-means","Linear Regression","PCA","Hierarchical clustering"], ans: 1 },
+        { id: 2, q: "What metric is commonly used for regression tasks?", opts: ["Accuracy","Mean Squared Error","F1-score","AUC"], ans: 1 },
+        { id: 3, q: "Which method reduces dimensionality?", opts: ["Decision Trees","PCA","KNN","Boosting"], ans: 1 }
+      ],
+      2: [
+        { id: 1, q: "What does 'overfitting' mean?", opts: ["Model too simple","Model not trained","Model memorizes training data","Model uses validation"], ans: 2 },
+        { id: 2, q: "Which technique helps prevent overfitting?", opts: ["Reduce data","Increase features","Regularization","Remove validation"], ans: 2 },
+        { id: 3, q: "Cross-validation primarily helps with:", opts: ["Feature selection","Estimating generalization error","Hyperparameter tuning removal","Data labeling"], ans: 1 }
+      ],
+      3: [
+        { id: 1, q: "A confusion matrix is used for:", opts: ["Regression evaluation","Visualizing model weights","Classification evaluation","Hyperparameter search"], ans: 2 },
+        { id: 2, q: "Precision measures:", opts: ["True Positives / Pred Positives","True Negatives / Pred Negatives","Accuracy of regression","Model runtime"], ans: 0 },
+        { id: 3, q: "ROC curve plots:", opts: ["Precision vs Recall","TPR vs FPR","Loss vs Epochs","Feature importance"], ans: 1 }
+      ],
+      4: [
+        { id: 1, q: "Time series forecasting frequently uses:", opts: ["RNNs/ARIMA","KNN","PCA","SVM"], ans: 0 },
+        { id: 2, q: "Stationarity in time series means:", opts: ["Mean and variance constant over time","No missing values","Series normalized","Series has trend"], ans: 0 },
+        { id: 3, q: "Lag features are used to:", opts: ["Reduce dimensionality","Capture past values","Normalize data","Encode categories"], ans: 1 }
+      ],
+      5: [
+        { id: 1, q: "An ROC AUC score of 0.5 means:", opts: ["Perfect classifier","Worse than random","Random classifier","Overfitted model"], ans: 2 },
+        { id: 2, q: "Ensemble methods combine:", opts: ["Multiple models","One big dataset","Single feature","One hyperparameter"], ans: 0 },
+        { id: 3, q: "Gradient boosting is:", opts: ["Bagging method","Boosting method","Clustering","Dimensionality reduction"], ans: 1 }
+      ]
+    };
+
+    // Element refs
+    const unitsGrid = document.getElementById('unitsGrid');
+    const studentInfoWrap = document.getElementById('studentInfoWrap');
+    const selectedUnitTitle = document.getElementById('selectedUnitTitle');
+    const studentForm = document.getElementById('studentForm');
+    const studentName = document.getElementById('studentName');
+    const studentRoll = document.getElementById('studentRoll');
+    const studentBranch = document.getElementById('studentBranch');
+    const studentStatus = document.getElementById('studentStatus');
+    const confirmStudentBtn = document.getElementById('confirmStudentBtn');
+    const cancelSelectBtn = document.getElementById('cancelSelectBtn');
+    const assessmentWrap = document.getElementById('assessmentWrap');
+    const questionsArea = document.getElementById('questionsArea');
+    const timerPanel = document.getElementById('timerPanel');
+    const timeDisplay = document.getElementById('timeDisplay');
+    const timerUnit = document.getElementById('timerUnit');
+    const submitBtn = document.getElementById('submitBtn');
+    const endEarlyBtn = document.getElementById('endEarlyBtn');
+    const resultWrap = document.getElementById('resultWrap');
+    const resultList = document.getElementById('resultList');
+    const retakeBtn = document.getElementById('retakeBtn');
+
+    // State
+    let selectedUnit = null;
+    let lockedStudent = null;
+    let answers = {};
+    let timerSeconds = 30 * 60;
+    let timerInterval = null;
+    let assessmentStartedAt = null;
+    let totalQuestions = 0;
+    let submitted = false;
+
+    // Utils
+    function escapeHtml(s){ return (s+'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    // Render unit cards
+    function renderUnits(){
+      unitsGrid.innerHTML = '';
+      for (let u = 1; u <= 5; u++){
+        const card = document.createElement('div');
+        card.className = 'card unit-card';
+        const qCount = (QUESTIONS[u] && QUESTIONS[u].length) ? QUESTIONS[u].length : 0;
+        card.innerHTML = `<h3>Unit ${u}</h3><p>${qCount} Questions</p>`;
+        card.addEventListener('click', ()=> onUnitSelect(u, card));
+        unitsGrid.appendChild(card);
+      }
+    }
+
+    function onUnitSelect(unit, cardEl){
+      if (submitted) return;
+      selectedUnit = unit;
+      selectedUnitTitle.textContent = `Unit ${unit}`;
+      timerUnit.textContent = unit;
+      studentInfoWrap.style.display = 'block';
+      studentInfoWrap.setAttribute('aria-hidden','false');
+      document.querySelectorAll('.unit-card').forEach(c=>c.classList.remove('disabled'));
+      cardEl.classList.add('disabled');
+      studentStatus.textContent = '';
+      studentForm.reset();
+      studentName.disabled = false; studentRoll.disabled = false; studentBranch.disabled = false;
+      confirmStudentBtn.disabled = false;
+      setTimeout(()=> studentName.focus(), 120);
+    }
+
+    cancelSelectBtn.addEventListener('click', ()=>{
+      selectedUnit = null;
+      studentInfoWrap.style.display = 'none';
+      document.querySelectorAll('.unit-card').forEach(c=>c.classList.remove('disabled'));
+    });
+
+    studentForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if (!selectedUnit) return;
+      const name = studentName.value.trim();
+      const roll = studentRoll.value.trim();
+      const branch = studentBranch.value;
+      if (!name || !roll || !branch){
+        studentStatus.textContent = 'All fields are required.';
+        return;
+      }
+      lockedStudent = { name, roll, branch, unit: selectedUnit };
+      studentName.disabled = true; studentRoll.disabled = true; studentBranch.disabled = true; confirmStudentBtn.disabled = true;
+      studentStatus.textContent = 'Student details locked. ';
+      const startBtn = document.createElement('button');
+      startBtn.type = 'button'; startBtn.className = 'btn'; startBtn.textContent = 'Start Assessment';
+      startBtn.addEventListener('click', startAssessment);
+      studentStatus.appendChild(startBtn);
+    });
+
+    function startAssessment(){
+      if (!lockedStudent) return;
+      document.getElementById('unitSelection').style.display = 'none';
+      studentInfoWrap.style.display = 'none';
+      assessmentWrap.style.display = 'block';
+      questionsArea.innerHTML = '';
+      answers = {};
+      submitted = false;
+      assessmentStartedAt = new Date().toISOString();
+      timerSeconds = 30 * 60;
+      renderQuestionsForUnit(selectedUnit);
+      startTimer();
+      setTimeout(()=> assessmentWrap.scrollIntoView({behavior:'smooth'}), 150);
+    }
+
+    function renderQuestionsForUnit(unit){
+      const qs = QUESTIONS[unit] || [];
+      totalQuestions = qs.length;
+      qs.forEach((q, idx)=>{
+        const qCard = document.createElement('div');
+        qCard.className = 'q-card';
+        qCard.innerHTML = `<div class="q-title">Q${idx+1}. ${escapeHtml(q.q)}</div><div class="options" id="opts-${unit}-${q.id}"></div>`;
+        const optsWrap = qCard.querySelector(`#opts-${unit}-${q.id}`);
+        q.opts.forEach((opt, oi)=>{
+          const label = document.createElement('label');
+          label.className = 'option';
+          label.innerHTML = `<input type="radio" name="q-${unit}-${q.id}" value="${oi}" /> <span>${escapeHtml(opt)}</span>`;
+          label.addEventListener('click', ()=>{
+            answers[q.id] = Number(oi);
+          });
+          optsWrap.appendChild(label);
+        });
+        questionsArea.appendChild(qCard);
+      });
+    }
+
+    // Timer helpers
+    function startTimer(){
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(()=>{
+        timerSeconds--;
+        updateTimerDisplay();
+        if (timerSeconds <= 0){
+          clearInterval(timerInterval);
+          autoSubmitDueToTimeout();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay(){
+      const mm = String(Math.floor(timerSeconds/60)).padStart(2,'0');
+      const ss = String(timerSeconds%60).padStart(2,'0');
+      timeDisplay.textContent = `${mm}:${ss}`;
+      if (timerSeconds <= 60){
+        timerPanel.classList.add('urgent'); timerPanel.classList.remove('warn');
+      } else if (timerSeconds <= 5*60){
+        timerPanel.classList.add('warn'); timerPanel.classList.remove('urgent');
+      } else {
+        timerPanel.classList.remove('warn','urgent');
+      }
+    }
+
+    function autoSubmitDueToTimeout(){ submitAssessment(true); }
+
+    submitBtn.addEventListener('click', ()=> submitAssessment(false));
+    endEarlyBtn.addEventListener('click', ()=>{
+      if (confirm('End assessment early and submit answers?')) submitAssessment(false);
+    });
+
+    async function submitAssessment(isTimeout){
+      if (submitted) return;
+      submitted = true;
+      clearInterval(timerInterval);
+      document.querySelectorAll('input[type="radio"]').forEach(i=>i.disabled = true);
+      submitBtn.disabled = true; endEarlyBtn.disabled = true;
+
+      const qs = QUESTIONS[selectedUnit] || [];
+      let score = 0;
+      qs.forEach(q=>{
+        const chosen = answers[q.id];
+        if (typeof chosen !== 'undefined' && Number(chosen) === Number(q.ans)) score++;
+      });
+
+      const result = {
+        name: lockedStudent.name,
+        roll: lockedStudent.roll,
+        branch: lockedStudent.branch,
+        unit: selectedUnit,
+        score,
+        total: qs.length,
+        started_at: assessmentStartedAt,
+        submitted_at: new Date().toISOString(),
+        timed_out: !!isTimeout
+      };
+
+      // Try saving to DB only if supabase properly configured
+      let saved = false;
+      if (supabaseClient && typeof supabaseClient.from === 'function' && !SUPABASE_URL.includes('REPLACE_WITH')) {
+        try {
+          // prevent duplicate by checking existing
+          const { data: existing, error: fetchErr } = await supabaseClient
+            .from('assessments')
+            .select('*')
+            .eq('roll', result.roll)
+            .eq('unit', result.unit)
+            .limit(1)
+            .maybeSingle();
+
+          if (fetchErr) console.error('fetch err', fetchErr);
+
+          if (existing) {
+            // show previous
+            showResult(existing, true);
+            return;
+          }
+
+          const { data: inserted, error: insertErr } = await supabaseClient
+            .from('assessments')
+            .insert([{
+              name: result.name, roll: result.roll, branch: result.branch,
+              unit: result.unit, score: result.score, total: result.total,
+              started_at: result.started_at, submitted_at: result.submitted_at
+            }])
+            .select()
+            .maybeSingle();
+
+          if (insertErr) {
+            console.error('insert error', insertErr);
+            saved = false;
+          } else {
+            saved = true;
+            result.id = inserted && inserted.id;
+          }
+        } catch (err) {
+          console.error('storage error', err);
+          saved = false;
+        }
+      }
+
+      result.saved = saved;
+      showResult(result, false);
+    }
+
+    window.addEventListener('load', async () => {
+    try {
+      await supabaseClient.rpc('create_assessments_table');
+      console.log('✅ Database ready');
+    } catch (err) {
+      console.log('ℹ️ Using demo mode (table creation failed)');
+    }
+  });
+
+    function showResult(resultObj, wasExisting){
+      assessmentWrap.style.display = 'none';
+      resultWrap.style.display = 'block';
+      resultList.innerHTML = '';
+      const rows = [
+        ['Student Name', resultObj.name],
+        ['Roll Number', resultObj.roll],
+        ['Branch', resultObj.branch],
+        ['Unit', String(resultObj.unit || selectedUnit)],
+        ['Total Questions', String(resultObj.total || totalQuestions)],
+        ['Score', `${resultObj.score} / ${resultObj.total}`],
+        ['Submitted At', resultObj.submitted_at || new Date().toISOString()]
+      ];
+      rows.forEach(([k,v])=>{
+        const dt = document.createElement('div'); dt.style.fontWeight='800'; dt.textContent = k;
+        const dd = document.createElement('div'); dd.style.color='var(--muted)'; dd.textContent = v;
+        resultList.appendChild(dt); resultList.appendChild(dd);
+      });
+      const note = document.createElement('div'); note.style.marginTop='12px'; note.style.color='var(--muted)';
+      if (wasExisting){
+        note.innerHTML = `A previous submission for Roll <strong>${resultObj.roll}</strong> and Unit <strong>${resultObj.unit}</strong> was detected. Multiple submissions are not allowed.`;
+      } else if (resultObj.saved === false){
+        note.innerHTML = `Result calculated locally but could not be saved to the database. Running in demo mode or DB error.`;
+      } else {
+        note.innerHTML = `Submission saved successfully.`;
+      }
+      resultList.parentNode.appendChild(note);
+    }
+
+    // Disable right-click and certain key combinations
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('keydown', function (event) {
+            // Disable F12
+            if (event.keyCode === 123) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+Shift+I
+            if (event.ctrlKey && event.shiftKey && event.keyCode === 73) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+U
+            if (event.ctrlKey && event.keyCode === 85) {
+                event.preventDefault();
+            }
+        });
+
+    // Initial render
+    renderUnits();
+    window.addEventListener('beforeunload', ()=>{ clearInterval(timerInterval); });
+  </script>
+</body>
+</html>

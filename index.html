@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Analytics (PA)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d4ff;
+            --secondary: #7c3aed;
+            --accent: #ff006e;
+            --dark-bg: #0a0e27;
+            --card-bg: rgba(15, 23, 42, 0.8);
+            --border: rgba(0, 212, 255, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 3rem;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(124, 58, 237, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #c0c0c0;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 500px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .robot-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hologram {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.6));
+        }
+
+        .hologram::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                conic-gradient(from 0deg, var(--primary), var(--secondary), var(--primary));
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: spin 20s linear infinite;
+        }
+
+        .hologram svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.5));
+        }
+
+        .neural-network {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .neural-line {
+            stroke: var(--primary);
+            opacity: 0;
+            animation: drawLine 2s ease-in-out infinite;
+        }
+
+        .data-frame {
+            position: absolute;
+            border: 2px solid var(--primary);
+            background: rgba(0, 212, 255, 0.05);
+            padding: 1rem;
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-family: 'Courier New', monospace;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .frame-1 {
+            top: 10%;
+            right: 5%;
+            width: 150px;
+            animation-delay: 0s;
+        }
+
+        .frame-2 {
+            bottom: 20%;
+            left: 5%;
+            width: 180px;
+            animation-delay: 0.5s;
+        }
+
+        .frame-3 {
+            top: 50%;
+            right: 10%;
+            width: 140px;
+            animation-delay: 1s;
+        }
+
+        /* Animated Grid */
+        .grid-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(0deg, transparent 24%, rgba(0, 212, 255, 0.05) 25%, rgba(0, 212, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 212, 255, 0.05) 75%, rgba(0, 212, 255, 0.05) 76%, transparent 77%),
+                linear-gradient(90deg, transparent 24%, rgba(0, 212, 255, 0.05) 25%, rgba(0, 212, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 212, 255, 0.05) 75%, rgba(0, 212, 255, 0.05) 76%, transparent 77%);
+            background-size: 50px 50px;
+            pointer-events: none;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        /* Sections */
+        section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: #9090a0;
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.15);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card p {
+            color: #a0a0b0;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+            font-size: 0.95rem;
+        }
+
+        /* Icon */
+        .icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Separator */
+        .separator {
+            height: 2px;
+            max-width: 100px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            margin: 2rem auto;
+            opacity: 0.5;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(124, 58, 237, 0.1));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            color: #b0b0c0;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            color: #707080;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.5;
+                box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+            }
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+            }
+        }
+
+        @keyframes drawLine {
+            0% {
+                opacity: 0;
+                stroke-dasharray: 1000;
+                stroke-dashoffset: 1000;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                stroke-dasharray: 1000;
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            animation: slideInUp 0.6s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3), 0 0 30px var(--glow-color);
+            border-color: var(--glow-color);
+        }
+
+        .testimonial-content p {
+            font-style: italic;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .testimonial-content p::before {
+            content: '"';
+            font-size: 3rem;
+            color: var(--accent-color);
+            position: absolute;
+            top: -10px;
+            left: -20px;
+            opacity: 0.3;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .author-info .author-name {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info .author-title {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Statistics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            animation: slideInUp 0.6s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3), 0 0 30px var(--glow-color);
+            border-color: var(--glow-color);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .stat-description {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            animation: slideInUp 0.6s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3), 0 0 30px var(--glow-color);
+            border-color: var(--glow-color);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form h3 {
+            color: var(--accent-color);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-family: inherit;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">PREDICTIVE ANALYTICS-NBKRIST</div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="syllabus.html">Syllabus</a>
+                <a href="learning-path.html">Learning Path</a>
+                <a href="assessment.html">Assessment</a>
+                <a href="faculty-login.html">Faculty Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="grid-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Unlock the Power of Predictive Analytics</h1>
+                <p>Transform raw data into strategic insights with cutting-edge machine learning algorithms. Master the art of forecasting, pattern recognition, and data-driven decision making that drives modern businesses forward. Join the revolution where data becomes intelligence.</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Accuracy Rate</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Companies Trust Us</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Data Scientists Trained</div>
+                    </div>
+                </div>
+                <a href="#cta" class="cta-button">Start Your Analytics Journey</a>
+            </div>
+            <div class="hero-visual">
+                <div class="robot-container">
+                    <svg class="hologram" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                        <!-- AI Hand/Robot Visualization -->
+                        <g id="robot">
+                            <circle cx="150" cy="100" r="40" fill="none" stroke="#00d4ff" stroke-width="2" opacity="0.6"/>
+                            <circle cx="150" cy="100" r="50" fill="none" stroke="#7c3aed" stroke-width="1" opacity="0.4"/>
+                            
+                            <!-- Fingers -->
+                            <line x1="150" y1="140" x2="150" y2="200" stroke="#00d4ff" stroke-width="2" opacity="0.8"/>
+                            <line x1="130" y1="145" x2="110" y2="210" stroke="#00d4ff" stroke-width="2" opacity="0.7"/>
+                            <line x1="170" y1="145" x2="190" y2="210" stroke="#00d4ff" stroke-width="2" opacity="0.7"/>
+                            <circle cx="150" cy="210" r="5" fill="#00d4ff" opacity="0.8"/>
+                            <circle cx="110" cy="210" r="5" fill="#00d4ff" opacity="0.7"/>
+                            <circle cx="190" cy="210" r="5" fill="#00d4ff" opacity="0.7"/>
+                            
+                            <!-- Neural Connections -->
+                            <path d="M 150 100 Q 120 120 100 150" stroke="#00d4ff" stroke-width="1.5" fill="none" opacity="0.6" stroke-dasharray="5,5"/>
+                            <path d="M 150 100 Q 180 120 200 150" stroke="#00d4ff" stroke-width="1.5" fill="none" opacity="0.6" stroke-dasharray="5,5"/>
+                            <path d="M 150 100 Q 150 70 150 40" stroke="#7c3aed" stroke-width="1.5" fill="none" opacity="0.5" stroke-dasharray="5,5"/>
+                            
+                            <!-- Data Nodes -->
+                            <circle cx="100" cy="150" r="3" fill="#00d4ff" opacity="0.8"/>
+                            <circle cx="200" cy="150" r="3" fill="#00d4ff" opacity="0.8"/>
+                            <circle cx="150" cy="40" r="3" fill="#7c3aed" opacity="0.8"/>
+                        </g>
+                    </svg>
+                    <svg class="neural-network" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                        <line class="neural-line" x1="50" y1="50" x2="250" y2="250" stroke-width="1.5"/>
+                        <line class="neural-line" x1="250" y1="50" x2="50" y2="250" stroke-width="1.5" style="animation-delay: 0.5s;"/>
+                        <circle cx="150" cy="150" r="80" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.3" stroke-dasharray="5,5"/>
+                    </svg>
+                </div>
+                <div class="data-frame frame-1">
+                    <div>Neural Nets</div>
+                    <div style="font-size: 0.7rem; margin-top: 0.5rem; opacity: 0.7;">Active</div>
+                </div>
+                <div class="data-frame frame-2">
+                    <div>ML Pipeline</div>
+                    <div style="font-size: 0.7rem; margin-top: 0.5rem; opacity: 0.7;">Processing</div>
+                </div>
+                <div class="data-frame frame-3">
+                    <div>AI Systems</div>
+                    <div style="font-size: 0.7rem; margin-top: 0.5rem; opacity: 0.7;">Online</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">What is Predictive Analytics?</h2>
+        <p class="section-subtitle">Understanding the Intelligent Future</p>
+        <div class="separator"></div>
+        
+        <div class="content-grid">
+            <div class="card">
+                <div class="icon">🤖</div>
+                <h3>AI & Robotics Intelligence</h3>
+                <p>Predictive Analytics powers autonomous systems and intelligent robots. Learn how machines learn from data, make autonomous decisions, and collaborate with humans in real-world applications across manufacturing, healthcare, and beyond.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🧠</div>
+                <h3>Neural Networks & Learning</h3>
+                <p>Deep dive into artificial neural networks, machine learning pipelines, and advanced algorithms. Master supervised and unsupervised learning, feature engineering, and model optimization for intelligent prediction systems.</p>
+            </div>
+            <div class="card">
+                <div class="icon">📊</div>
+                <h3>Predictive Intelligence</h3>
+                <p>Transform raw data into actionable insights. Understand statistical modeling, time-series forecasting, classification, regression, and anomaly detection. Apply predictive models to solve complex real-world problems.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Role in Autonomous Systems -->
+    <section id="autonomous">
+        <h2 class="section-title">Autonomous Systems & Decision-Making</h2>
+        <p class="section-subtitle">Empowering Intelligent Machines</p>
+        <div class="separator"></div>
+        
+        <div class="content-grid">
+            <div class="card">
+                <div class="icon">🎯</div>
+                <h3>Autonomous Decision-Making</h3>
+                <p>Robots and autonomous systems rely on predictive models to make real-time decisions. Learn how intelligent agents use machine learning to navigate uncertain environments, optimize operations, and achieve complex objectives.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🔄</div>
+                <h3>Human-AI Collaboration</h3>
+                <p>Discover how humans and AI systems work together. Explore human-in-the-loop learning, interpretable models, and collaborative intelligence that combines human expertise with machine efficiency.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🚀</div>
+                <h3>Future-Ready Analytics</h3>
+                <p>Stay ahead with cutting-edge techniques in reinforcement learning, transfer learning, and edge intelligence. Prepare for next-generation AI applications in IoT, cyber-physical systems, and intelligent automation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Experience -->
+    <section id="experience">
+        <h2 class="section-title">Your Academic Journey</h2>
+        <p class="section-subtitle">Comprehensive Learning Experience in Predictive Analytics</p>
+        <div class="separator"></div>
+        
+        <div class="content-grid">
+            <div class="card">
+                <div class="icon">📚</div>
+                <h3>Structured Curriculum</h3>
+                <p>Progressive learning path from fundamentals to advanced topics. Explore statistics, mathematics, programming, and AI algorithms with hands-on projects and real-world case studies in robotics and autonomous systems.</p>
+            </div>
+            <div class="card">
+                <div class="icon">💡</div>
+                <h3>Practical Projects</h3>
+                <p>Build intelligent systems from scratch. Develop predictive models, create AI-powered applications, design robotic decision-making systems, and solve industry challenges with data-driven solutions.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🏆</div>
+                <h3>Industry Recognition</h3>
+                <p>Earn credentials that matter. Gain competencies aligned with industry demands, build a portfolio of AI projects, and connect with leading companies in AI, robotics, and intelligent automation sectors.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <h2 class="section-title">What Our Learners Say</h2>
+        <p class="section-subtitle">Real experiences from professionals transforming their careers</p>
+        <div class="separator"></div>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <p>"The Predictive Analytics program completely transformed my understanding of data science. The hands-on projects and real-world applications gave me the confidence to lead AI initiatives at my company."</p>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SM</div>
+                    <div class="author-info">
+                        <div class="author-name">Sarah Mitchell</div>
+                        <div class="author-title">Data Science Lead, TechCorp</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <p>"Outstanding curriculum that bridges theory and practice. The machine learning algorithms and predictive modeling techniques I learned are directly applicable to my work in financial forecasting."</p>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">RJ</div>
+                    <div class="author-info">
+                        <div class="author-name">Robert Johnson</div>
+                        <div class="author-title">Quantitative Analyst, FinancePlus</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <p>"The program's focus on ethical AI and responsible machine learning is what sets it apart. I now lead projects that not only perform well but also consider societal impact."</p>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AK</div>
+                    <div class="author-info">
+                        <div class="author-name">Anita Kumar</div>
+                        <div class="author-title">AI Ethics Officer, GlobalTech</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Predictive Analytics Workflow -->
+    <section id="workflow">
+        <h2 class="section-title">Predictive Analytics Workflow</h2>
+        <p class="section-subtitle">From Data Collection to Intelligent Decision-Making</p>
+        <div class="separator"></div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">1️⃣</div>
+                <div class="stat-number">Data Collection</div>
+                <div class="stat-label">Gathering Data</div>
+                <div class="stat-description">Collect data from various sources including sensors, databases, and user inputs to build a comprehensive dataset.</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">2️⃣</div>
+                <div class="stat-number">Data Preprocessing</div>
+                <div class="stat-label">Cleaning & Transforming</div>
+                <div class="stat-description">Cleanse and transform raw data to ensure quality and consistency for effective model training.</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">3️⃣</div>
+                <div class="stat-number">Model Building</div>
+                <div class="stat-label">Training Models</div>
+                <div class="stat-description">Develop and train machine learning models using appropriate algorithms and techniques.</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">4️⃣</div>
+                <div class="stat-number">Model Evaluation</div>
+                <div class="stat-label">Assessing Performance</div>
+                <div class="stat-description">Evaluate model performance using metrics and validation techniques to ensure accuracy.</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">5️⃣</div>
+                <div class="stat-number">Deployment</div>
+                <div class="stat-label">Implementing Solutions</div>
+                <div class="stat-description">Deploy models into production environments for real-time predictions and decision-making.</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">6️⃣</div>
+                <div class="stat-number">Monitoring & Maintenance</div>
+                <div class="stat-label">Ongoing Support</div>
+                <div class="stat-description">Continuously monitor model performance and update as necessary to adapt to new data.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta">
+        <div class="cta-section">
+            <h2>Ready to Transform Your Future?</h2>
+            <p>Join thousands of learners mastering Predictive Analytics, Artificial Intelligence, and Robotics. Build intelligent systems, create autonomous solutions, and lead the AI revolution.</p>
+            <button class="cta-button">Explore Learning Paths</button>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Ready to start your journey in Predictive Analytics?</p>
+        <div class="separator"></div>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h3>Email Us</h3>
+                <p>admissions@predictiveanalytics.edu</p>
+                <p>support@predictiveanalytics.edu</p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">📞</div>
+                <h3>Call Us</h3>
+                <p>+1 (555) 123-4567</p>
+                <p>Mon-Fri: 9AM-6PM EST</p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h3>Visit Us</h3>
+                <p>123 Innovation Drive</p>
+                <p>Tech Valley, CA 94043</p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">💬</div>
+                <h3>Live Chat</h3>
+                <p>Available 24/7</p>
+                <p>Instant support for your questions</p>
+            </div>
+        </div>
+        
+        <div class="contact-form">
+            <h3>Send us a Message</h3>
+            <form>
+                <div class="form-row">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                </div>
+                <input type="text" placeholder="Subject" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit" class="cta-button">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Predictive Analytics (PA) | Advanced AI & Robotics Intelligence | Premium Academic Experience</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Disable right-click and certain key combinations
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('keydown', function (event) {
+            // Disable F12
+            if (event.keyCode === 123) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+Shift+I
+            if (event.ctrlKey && event.shiftKey && event.keyCode === 73) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+U
+            if (event.ctrlKey && event.keyCode === 85) {
+                event.preventDefault();
+            }
+        });
+
+        // Add intersection observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

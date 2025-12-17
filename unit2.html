@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIT II – Data Preparation and Feature Engineering | Predictive Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f23 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 200, 0.2);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 255, 200, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00ffc8;
+            text-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: #b0b0e0;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00ffc8, #0099ff);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00ffc8;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(0, 255, 200, 0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 80%, rgba(0, 153, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 50%;
+            z-index: 2;
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #00ffc8;
+            text-shadow: 0 0 20px rgba(0, 255, 200, 0.6);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #b0b0e0;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-visual {
+            max-width: 45%;
+            height: 500px;
+            position: relative;
+            z-index: 2;
+            animation: slideInRight 0.8s ease;
+        }
+
+        .neural-animation {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.1), rgba(0, 153, 255, 0.1));
+            border-radius: 20px;
+            border: 2px solid rgba(0, 255, 200, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            animation: pulse 3s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(0, 255, 200, 0.2), inset 0 0 40px rgba(0, 255, 200, 0.05);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 40px rgba(0, 255, 200, 0.2), inset 0 0 40px rgba(0, 255, 200, 0.05);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 0 60px rgba(0, 255, 200, 0.4), inset 0 0 60px rgba(0, 255, 200, 0.1);
+            }
+        }
+
+        /* Syllabus Section */
+        .syllabus-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #00ffc8;
+            text-shadow: 0 0 15px rgba(0, 255, 200, 0.5);
+            margin-bottom: 3rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .syllabus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .syllabus-card {
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.05) 0%, rgba(0, 153, 255, 0.05) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .syllabus-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .syllabus-card:hover {
+            border-color: rgba(0, 255, 200, 0.5);
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.2);
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.1) 0%, rgba(0, 153, 255, 0.1) 100%);
+        }
+
+        .syllabus-card:hover::before {
+            left: 100%;
+        }
+
+        .syllabus-card h3 {
+            color: #00ffc8;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .syllabus-card p {
+            color: #a0a0c0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Topic Section */
+        .topic-section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, rgba(15, 25, 60, 0.8) 0%, rgba(25, 15, 60, 0.8) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 255, 200, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 255, 200, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .topic-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .topic-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00ffc8, #0099ff);
+            color: #0a0e27;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .topic-card h2 {
+            font-size: 2rem;
+            color: #00ffc8;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(0, 255, 200, 0.4);
+        }
+
+        .topic-content {
+            color: #d0d0e8;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .topic-content p {
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box {
+            background: rgba(0, 255, 200, 0.05);
+            border-left: 4px solid #00ffc8;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            color: #b0d0e8;
+        }
+
+        .video-container {
+            margin-top: 2rem;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 255, 200, 0.15);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .divider {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.5), transparent);
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '◆';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #00ffc8;
+            font-size: 1rem;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f23 100%);
+            padding: 0 1rem;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.08) 0%, rgba(0, 153, 255, 0.08) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 20px;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .summary-section h2 {
+            font-size: 2rem;
+            color: #00ffc8;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .summary-section p {
+            color: #d0d0e8;
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 1px solid rgba(0, 255, 200, 0.2);
+            padding: 2rem;
+            text-align: center;
+            color: #a0a0c0;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .hero-content,
+            .hero-visual {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav a {
+                margin: 0 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .topic-card {
+                padding: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">PREDICTIVE ANALYTICS</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="syllabus.html">Syllabus</a>
+            <a href="learning-path.html">Learning Path</a>
+            <a href="assessment.html">Assessment</a>
+            <a href="faculty-login.html">Faculty Login</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+    <div class="hero-content">
+        <h1>UNIT II – Data Preparation & Feature Engineering</h1>
+
+        <p class="subtitle">
+            Transform Raw Data into High-Quality Machine-Ready Features
+        </p>
+
+        <p style="color: #a0a0c0; margin-bottom: 2rem;">
+            This unit focuses on preparing raw data for predictive modeling by handling missing,
+            noisy, and inconsistent values, applying feature scaling techniques such as
+            normalization and standardization, encoding categorical variables, and constructing
+            meaningful features.
+        </p>
+
+        <p style="color: #8fa4ff;">
+            Learn advanced techniques including <strong>Feature Selection</strong>,
+            <strong>Dimensionality Reduction (PCA, LDA)</strong>, and strategies for
+            <strong>handling imbalanced datasets</strong> to improve model performance
+            and reliability.
+        </p>
+    </div>
+
+    <div class="hero-visual">
+        <div class="neural-animation">📊</div>
+    </div>
+</section>
+
+    <!-- Syllabus Section -->
+    <section class="syllabus-section" id="syllabus">
+    <h2 class="section-title">Unit II Syllabus Overview</h2>
+
+    <div class="syllabus-grid">
+        <div class="syllabus-card">
+            <h3>🧹 Data Cleaning</h3>
+            <p>
+                Techniques for handling missing values, noisy data, and inconsistent datasets
+                to improve data quality and reliability.
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>🧩 Feature Selection</h3>
+            <p>
+                Identifying the most relevant features to reduce complexity,
+                improve model performance, and avoid overfitting.
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>📉 Dimensionality Reduction</h3>
+            <p>
+                Principal Component Analysis (PCA) and Linear Discriminant Analysis (LDA)
+                for reducing feature space while preserving important information.
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>📐 Feature Scaling</h3>
+            <p>
+                Normalization and standardization techniques to ensure uniform
+                feature ranges and stable model training.
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>🔤 Categorical Encoding</h3>
+            <p>
+                Transforming categorical variables into numerical representations
+                suitable for machine learning algorithms.
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>🛠️ Feature Extraction</h3>
+            <p>
+                Creating new meaningful features from raw data to enhance
+                predictive power and model interpretability.
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>⚖️ Imbalanced Datasets</h3>
+            <p>
+                Challenges of skewed class distributions and techniques
+                to handle imbalance for fair and accurate predictions.
+            </p>
+        </div>
+
+        <div class="syllabus-card">
+            <h3>🚀 Data Readiness for Modeling</h3>
+            <p>
+                Preparing high-quality, machine-ready datasets that
+                improve accuracy, efficiency, and robustness of models.
+            </p>
+        </div>
+    </div>
+</section>
+
+
+    <div class="divider"></div>
+
+    <!-- Topic 1 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">1</div>
+        <h2>Data Cleaning: Handling Missing, Noisy, and Inconsistent Data</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Definition:</strong> Data Cleaning is the process of identifying,
+                correcting, or removing inaccurate, incomplete, noisy, and inconsistent data
+                from datasets. It is a critical step in data preparation that ensures the
+                reliability and effectiveness of predictive models.
+            </p>
+
+            <p>
+                In real-world datasets, raw data often contains errors due to manual entry,
+                sensor failures, system glitches, or data integration from multiple sources.
+                If left untreated, such issues can significantly degrade model accuracy
+                and lead to misleading predictions.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Why Data Cleaning Matters:</strong> Even the most advanced machine
+                learning algorithms fail when trained on poor-quality data. High-quality
+                data leads to accurate, robust, and trustworthy predictive outcomes.
+            </div>
+
+            <p><strong>Handling Missing Data:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li><strong>Deletion:</strong> Removing records or attributes with missing values when the impact is minimal.</li>
+                <li><strong>Imputation:</strong> Replacing missing values using mean, median, mode, or predictive models.</li>
+                <li><strong>Forward/Backward Fill:</strong> Commonly used in time-series data.</li>
+            </ul>
+
+            <p><strong>Handling Noisy Data:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li><strong>Smoothing Techniques:</strong> Moving averages and binning methods.</li>
+                <li><strong>Outlier Detection:</strong> Identifying extreme values using statistical methods or visualization.</li>
+                <li><strong>Filtering:</strong> Removing random errors introduced by measurement devices.</li>
+            </ul>
+
+            <p><strong>Handling Inconsistent Data:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Resolving conflicting data values across multiple sources.</li>
+                <li>Standardizing units, formats, and naming conventions.</li>
+                <li>Applying business rules and validation checks.</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem;">
+                <strong>Real-World Example:</strong> In banking systems, missing income values
+                may be imputed using customer demographics, noisy transaction amounts may be
+                filtered to remove anomalies, and inconsistent address formats are standardized
+                before building credit risk prediction models.
+            </p>
+        </div>
+
+        <div class="video-container">
+            <iframe
+                width="560"
+                height="315"
+                src="https://www.youtube.com/embed/0QzqdYUxCUk"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+
+    <div class="divider"></div>
+
+    <!-- Topic 2 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">2</div>
+            <h2>Feature Selection</h2>
+
+            <div class="topic-content">
+                <p>
+                    <strong>Definition:</strong> Feature Selection is the process of identifying
+                    and selecting the most relevant input variables (features) from a dataset
+                    that contribute significantly to the predictive performance of a model.
+                    It aims to remove irrelevant, redundant, and noisy features.
+                </p>
+
+                <p>
+                    In real-world datasets, not all features provide useful information.
+                    Some features may be highly correlated, irrelevant to the target variable,
+                    or may introduce noise, leading to poor model accuracy and increased
+                    computational cost.
+                </p>
+
+                <div class="highlight-box">
+                    <strong>Why Feature Selection is Important:</strong> Selecting the right
+                    features improves model accuracy, reduces overfitting, speeds up training,
+                    and enhances model interpretability.
+                </div>
+
+                <p><strong>Objectives of Feature Selection:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Reduce dimensionality of the dataset.</li>
+                    <li>Improve predictive model performance.</li>
+                    <li>Minimize computational complexity.</li>
+                    <li>Enhance interpretability of models.</li>
+                    <li>Prevent overfitting caused by irrelevant features.</li>
+                </ul>
+
+                <p><strong>Types of Feature Selection Methods:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Filter Methods:</strong> Use statistical measures such as
+                        correlation, chi-square, and information gain to select features
+                        independently of any learning algorithm.</li>
+                    <li><strong>Wrapper Methods:</strong> Evaluate subsets of features based on
+                        model performance using techniques like forward selection and backward
+                        elimination.</li>
+                    <li><strong>Embedded Methods:</strong> Perform feature selection during model
+                        training using algorithms such as LASSO regression and decision trees.</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;">
+                    <strong>Real-World Example:</strong> In customer churn prediction, feature
+                    selection helps identify key factors such as usage frequency, customer
+                    complaints, and subscription duration, while eliminating irrelevant details
+                    like customer ID or registration timestamp.
+                </p>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/GJnSBhxWEEg"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 3 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">3</div>
+            <h2>Dimensionality Reduction: PCA and LDA</h2>
+
+            <div class="topic-content">
+                <p>
+                    <strong>Definition:</strong> Dimensionality Reduction is the process of reducing
+                    the number of input features in a dataset while preserving as much relevant
+                    information as possible. It helps simplify models, reduce computational cost,
+                    and improve predictive performance.
+                </p>
+
+                <p>
+                    High-dimensional data often suffers from the <strong>curse of dimensionality</strong>,
+                    where increased features lead to sparse data, higher training time, and reduced
+                    model accuracy. Dimensionality reduction addresses these challenges by projecting
+                    data into a lower-dimensional space.
+                </p>
+
+                <div class="highlight-box">
+                    <strong>Key Objective:</strong> Represent data using fewer dimensions while
+                    retaining maximum information and improving model efficiency.
+                </div>
+
+                <p><strong>Principal Component Analysis (PCA):</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>An <strong>unsupervised</strong> dimensionality reduction technique.</li>
+                    <li>Transforms original features into a new set of uncorrelated variables called
+                        principal components.</li>
+                    <li>Maximizes variance to retain the most informative aspects of the data.</li>
+                    <li>Commonly used for noise reduction, data compression, and visualization.</li>
+                </ul>
+
+                <p><strong>Linear Discriminant Analysis (LDA):</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>A <strong>supervised</strong> dimensionality reduction technique.</li>
+                    <li>Uses class labels to maximize separation between different classes.</li>
+                    <li>Projects data into a lower-dimensional space that enhances class discrimination.</li>
+                    <li>Widely applied in classification tasks.</li>
+                </ul>
+
+                <p><strong>PCA vs LDA:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>PCA focuses on maximizing variance and ignores class labels.</li>
+                    <li>LDA focuses on maximizing class separability using labeled data.</li>
+                    <li>PCA is preferred for exploratory data analysis.</li>
+                    <li>LDA is preferred for supervised classification problems.</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;">
+                    <strong>Real-World Example:</strong> In facial recognition systems, PCA reduces
+                    high-dimensional image data into compact representations for faster processing,
+                    while LDA improves recognition accuracy by maximizing differences between
+                    individual faces.
+                </p>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/99SBxEDVfZo"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 4 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">4</div>
+            <h2>Feature Scaling: Normalization and Standardization</h2>
+
+            <div class="topic-content">
+                <p>
+                    <strong>Definition:</strong> Feature Scaling is a data preprocessing technique
+                    used to bring all numerical features to a similar scale. It ensures that no
+                    single feature dominates the learning process due to differences in magnitude
+                    or units.
+                </p>
+
+                <p>
+                    Many machine learning algorithms, such as distance-based and gradient-based
+                    models, are sensitive to feature scales. Without scaling, features with larger
+                    numerical ranges can disproportionately influence model outcomes.
+                </p>
+
+                <div class="highlight-box">
+                    <strong>Why Feature Scaling is Essential:</strong> Proper scaling improves model
+                    convergence speed, stability, accuracy, and ensures fair contribution of all
+                    features.
+                </div>
+
+                <p><strong>Normalization:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Also known as <strong>Min-Max Scaling</strong>.</li>
+                    <li>Rescales data into a fixed range, typically between 0 and 1.</li>
+                    <li>Preserves the relative relationships among values.</li>
+                    <li>Highly sensitive to outliers.</li>
+                    <li>Commonly used in neural networks and distance-based algorithms.</li>
+                </ul>
+
+                <p><strong>Standardization:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Transforms data to have a mean of 0 and standard deviation of 1.</li>
+                    <li>Does not bound data to a fixed range.</li>
+                    <li>Less sensitive to outliers compared to normalization.</li>
+                    <li>Widely used in linear models, SVM, and PCA.</li>
+                </ul>
+
+                <p><strong>Normalization vs Standardization:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Normalization scales features to a fixed range.</li>
+                    <li>Standardization centers features around zero.</li>
+                    <li>Normalization is preferred when data has known bounds.</li>
+                    <li>Standardization is preferred when data follows a normal distribution.</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;">
+                    <strong>Real-World Example:</strong> In credit scoring systems, features such as
+                    income, loan amount, and credit history length are scaled to ensure fair
+                    contribution during risk prediction and faster model convergence.
+                </p>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/jMvlyoegui4"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="divider"></div>
+
+    <!-- Topic 5 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">5</div>
+            <h2>Encoding Categorical Variables</h2>
+
+            <div class="topic-content">
+                <p>
+                    <strong>Definition:</strong> Encoding Categorical Variables is the process of
+                    converting non-numeric (categorical) data into numerical form so that it can
+                    be effectively used by machine learning algorithms. Since most algorithms
+                    operate on numerical data, encoding is a crucial step in data preparation.
+                </p>
+
+                <p>
+                    Categorical data represents qualitative attributes such as gender, city,
+                    product category, or education level. If these variables are not encoded
+                    properly, models may misinterpret relationships or produce biased results.
+                </p>
+
+                <div class="highlight-box">
+                    <strong>Why Encoding is Necessary:</strong> Machine learning models cannot
+                    directly process text or labels. Encoding ensures categorical information
+                    is represented numerically without introducing misleading relationships.
+                </div>
+
+                <p><strong>Types of Categorical Variables:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Nominal:</strong> Categories with no inherent order (e.g., color, city).</li>
+                    <li><strong>Ordinal:</strong> Categories with a meaningful order (e.g., ratings, education level).</li>
+                </ul>
+
+                <p><strong>Common Encoding Techniques:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Label Encoding:</strong> Assigns a unique integer to each category.
+                        Suitable for ordinal variables.</li>
+                    <li><strong>One-Hot Encoding:</strong> Creates binary columns for each category.
+                        Prevents false ordinal relationships in nominal data.</li>
+                    <li><strong>Ordinal Encoding:</strong> Assigns ordered numerical values based
+                        on category hierarchy.</li>
+                    <li><strong>Binary Encoding:</strong> Converts categories into binary digits to
+                        reduce dimensionality.</li>
+                </ul>
+
+                <p><strong>Challenges in Categorical Encoding:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>High cardinality leading to increased dimensionality.</li>
+                    <li>Risk of introducing unintended bias.</li>
+                    <li>Increased model complexity with improper encoding.</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;">
+                    <strong>Real-World Example:</strong> In an e-commerce recommendation system,
+                    product categories and customer locations are encoded numerically to enable
+                    accurate purchase prediction without misinterpreting categorical relationships.
+                </p>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/589nCGeWG1w"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 6 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">6</div>
+            <h2>Feature Extraction and Feature Construction</h2>
+
+            <div class="topic-content">
+                <p>
+                    <strong>Definition:</strong> Feature Extraction and Feature Construction are
+                    processes used to create informative and meaningful features from raw data.
+                    These techniques transform original data into representations that better
+                    capture underlying patterns, thereby improving predictive model performance.
+                </p>
+
+                <p>
+                    Raw datasets often do not provide features in a form that machine learning
+                    algorithms can easily learn from. Feature extraction derives new features
+                    automatically, while feature construction creates new features using domain
+                    knowledge and transformations.
+                </p>
+
+                <div class="highlight-box">
+                    <strong>Key Idea:</strong> Well-designed features can significantly improve
+                    model accuracy, sometimes more than choosing a complex algorithm.
+                </div>
+
+                <p><strong>Feature Extraction:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Automatically derives new features from raw data.</li>
+                    <li>Reduces dimensionality while preserving important information.</li>
+                    <li>Often used in text, image, audio, and signal data.</li>
+                    <li>Examples include PCA components, TF-IDF in text mining, and edge detection in images.</li>
+                </ul>
+
+                <p><strong>Feature Construction:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Creates new features using domain knowledge and mathematical transformations.</li>
+                    <li>Involves combining, transforming, or aggregating existing features.</li>
+                    <li>Improves model interpretability and predictive power.</li>
+                    <li>Examples include ratios, interaction terms, and time-based features.</li>
+                </ul>
+
+                <p><strong>Feature Extraction vs Feature Construction:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Extraction is mostly automated and algorithm-driven.</li>
+                    <li>Construction is manual and domain-knowledge-driven.</li>
+                    <li>Extraction focuses on representation learning.</li>
+                    <li>Construction focuses on enhancing semantic meaning.</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;">
+                    <strong>Real-World Example:</strong> In fraud detection systems, feature
+                    extraction may identify transaction patterns automatically, while feature
+                    construction may create features such as average transaction amount per day
+                    or transaction frequency per hour to improve fraud prediction accuracy.
+                </p>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/YRCLmV4t9lI"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="divider"></div>
+
+    <!-- Topic 7 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">7</div>
+            <h2>Dealing with Imbalanced Datasets</h2>
+
+            <div class="topic-content">
+                <p>
+                    <strong>Definition:</strong> An imbalanced dataset is one in which the
+                    distribution of classes is highly unequal, with one class significantly
+                    outnumbering the other(s). This is a common challenge in classification
+                    problems and can lead to biased and misleading predictive models.
+                </p>
+
+                <p>
+                    Standard machine learning algorithms tend to favor the majority class,
+                    resulting in poor performance on the minority class, which is often the
+                    class of greatest interest in real-world applications.
+                </p>
+
+                <div class="highlight-box">
+                    <strong>Key Challenge:</strong> High accuracy does not always mean a good
+                    model. In imbalanced datasets, a model can achieve high accuracy while
+                    completely ignoring the minority class.
+                </div>
+
+                <p><strong>Common Causes of Imbalance:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Rare events such as fraud, disease occurrence, or system failures.</li>
+                    <li>Biased data collection processes.</li>
+                    <li>Natural class distribution in real-world scenarios.</li>
+                </ul>
+
+                <p><strong>Techniques to Handle Imbalanced Datasets:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Resampling Methods:</strong> Oversampling the minority class or
+                        undersampling the majority class.</li>
+                    <li><strong>SMOTE:</strong> Synthetic Minority Over-sampling Technique that
+                        generates artificial minority samples.</li>
+                    <li><strong>Cost-Sensitive Learning:</strong> Assigns higher misclassification
+                        costs to minority class errors.</li>
+                    <li><strong>Algorithm Selection:</strong> Using models that handle imbalance
+                        well, such as decision trees and ensemble methods.</li>
+                </ul>
+
+                <p><strong>Evaluation Metrics for Imbalanced Data:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Precision, Recall, and F1-score.</li>
+                    <li>Confusion Matrix analysis.</li>
+                    <li>ROC Curve and Area Under Curve (AUC).</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;">
+                    <strong>Real-World Example:</strong> In credit card fraud detection, fraudulent
+                    transactions are rare compared to legitimate ones. Techniques like SMOTE and
+                    cost-sensitive learning help models accurately identify fraud without being
+                    biased toward non-fraudulent transactions.
+                </p>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/KR-eWajtTfo"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Summary Section -->
+    <section class="summary-section">
+        <h2>Unit II Summary: Key Takeaways</h2>
+
+        <p>
+            Data Preparation and Feature Engineering form the foundation of successful predictive
+            analytics. While advanced algorithms attract attention, it is the quality, structure,
+            and representation of data that ultimately determine model accuracy, robustness, and
+            real-world applicability.
+        </p>
+
+        <p><strong>Core Learning Outcomes:</strong></p>
+        <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+            <li>Data cleaning is a critical prerequisite for modeling, addressing missing, noisy,
+                and inconsistent data to ensure reliability and trust in predictions.</li>
+
+            <li>Feature selection improves model performance by eliminating irrelevant and redundant
+                variables, reducing overfitting, and enhancing interpretability.</li>
+
+            <li>Dimensionality reduction techniques such as PCA and LDA address the curse of
+                dimensionality by projecting data into lower-dimensional spaces while preserving
+                meaningful information.</li>
+
+            <li>Feature scaling through normalization and standardization ensures fair contribution
+                of features and improves convergence for distance-based and gradient-based algorithms.</li>
+
+            <li>Categorical encoding transforms qualitative variables into numerical representations
+                without introducing misleading relationships, enabling effective model learning.</li>
+
+            <li>Feature extraction and construction create informative representations from raw data,
+                combining automated techniques and domain knowledge to boost predictive power.</li>
+
+            <li>Imbalanced datasets require specialized handling techniques such as resampling,
+                cost-sensitive learning, and appropriate evaluation metrics to avoid biased and
+                misleading models.</li>
+        </ul>
+
+        <p style="margin-top: 2rem;">
+            <strong>Next Steps:</strong> In Unit III, the focus shifts from data preparation to
+            predictive modeling using regression and classification algorithms. Building on the
+            high-quality datasets created in Unit II, students will learn how to train, evaluate,
+            and compare models to solve real-world prediction problems effectively.
+        </p>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Predictive Analytics Academy. All rights reserved.</p>
+        <p>Advancing data-driven decision-making through education and innovation.</p>
+        <p>For faculty inquiries: faculty@pa-academy.edu | Contact: info@pa-academy.edu</p>
+    </footer>
+
+    <script>
+        // Smooth scroll behavior for navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const section = document.querySelector(href);
+                    if (section) {
+                        section.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Add scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.topic-card').forEach(card => {
+            observer.observe(card);
+        });
+        // Disable right-click and certain key combinations
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('keydown', function (event) {
+            // Disable F12
+            if (event.keyCode === 123) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+Shift+I
+            if (event.ctrlKey && event.shiftKey && event.keyCode === 73) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+U
+            if (event.ctrlKey && event.keyCode === 85) {
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

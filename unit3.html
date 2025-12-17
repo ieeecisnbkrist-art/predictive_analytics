@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIT III – Predictive Modeling with Regression and Classification | Predictive Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f23 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 200, 0.2);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 255, 200, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00ffc8;
+            text-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: #b0b0e0;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00ffc8, #0099ff);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00ffc8;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(0, 255, 200, 0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 80%, rgba(0, 153, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 50%;
+            z-index: 2;
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #00ffc8;
+            text-shadow: 0 0 20px rgba(0, 255, 200, 0.6);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #b0b0e0;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-visual {
+            max-width: 45%;
+            height: 500px;
+            position: relative;
+            z-index: 2;
+            animation: slideInRight 0.8s ease;
+        }
+
+        .neural-animation {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.1), rgba(0, 153, 255, 0.1));
+            border-radius: 20px;
+            border: 2px solid rgba(0, 255, 200, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            animation: pulse 3s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(0, 255, 200, 0.2), inset 0 0 40px rgba(0, 255, 200, 0.05);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 40px rgba(0, 255, 200, 0.2), inset 0 0 40px rgba(0, 255, 200, 0.05);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 0 60px rgba(0, 255, 200, 0.4), inset 0 0 60px rgba(0, 255, 200, 0.1);
+            }
+        }
+
+        /* Syllabus Section */
+        .syllabus-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #00ffc8;
+            text-shadow: 0 0 15px rgba(0, 255, 200, 0.5);
+            margin-bottom: 3rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .syllabus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .syllabus-card {
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.05) 0%, rgba(0, 153, 255, 0.05) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .syllabus-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .syllabus-card:hover {
+            border-color: rgba(0, 255, 200, 0.5);
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.2);
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.1) 0%, rgba(0, 153, 255, 0.1) 100%);
+        }
+
+        .syllabus-card:hover::before {
+            left: 100%;
+        }
+
+        .syllabus-card h3 {
+            color: #00ffc8;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .syllabus-card p {
+            color: #a0a0c0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Topic Section */
+        .topic-section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, rgba(15, 25, 60, 0.8) 0%, rgba(25, 15, 60, 0.8) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 255, 200, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 255, 200, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .topic-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .topic-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00ffc8, #0099ff);
+            color: #0a0e27;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .topic-card h2 {
+            font-size: 2rem;
+            color: #00ffc8;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(0, 255, 200, 0.4);
+        }
+
+        .topic-content {
+            color: #d0d0e8;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .topic-content p {
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box {
+            background: rgba(0, 255, 200, 0.05);
+            border-left: 4px solid #00ffc8;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            color: #b0d0e8;
+        }
+
+        .video-container {
+            margin-top: 2rem;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 255, 200, 0.15);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .divider {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.5), transparent);
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '◆';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #00ffc8;
+            font-size: 1rem;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f23 100%);
+            padding: 0 1rem;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.08) 0%, rgba(0, 153, 255, 0.08) 100%);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 20px;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .summary-section h2 {
+            font-size: 2rem;
+            color: #00ffc8;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .summary-section p {
+            color: #d0d0e8;
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 1px solid rgba(0, 255, 200, 0.2);
+            padding: 2rem;
+            text-align: center;
+            color: #a0a0c0;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .hero-content,
+            .hero-visual {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav a {
+                margin: 0 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .topic-card {
+                padding: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">PA Academy</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="syllabus.html">Syllabus</a>
+            <a href="learning-path.html">Learning Path</a>
+            <a href="assessment.html">Assessment</a>
+            <a href="faculty-login.html">Faculty Login</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+   <section class="hero" id="home">
+    <div class="hero-content">
+        <h1>UNIT III – Predictive Modeling with Regression and Classification</h1>
+
+        <p class="subtitle">
+            Build, Train, and Compare Supervised Learning Models
+        </p>
+
+        <p style="color: #a0a0c0; margin-bottom: 2rem;">
+            This unit focuses on predictive modeling techniques using regression and
+            classification algorithms. Learn how models such as Linear and Polynomial
+            Regression, Logistic Regression, Decision Trees, Random Forests, k-Nearest
+            Neighbors, Naïve Bayes, and Support Vector Machines are built, evaluated,
+            and compared for real-world prediction tasks.
+        </p>
+
+        <p style="color: #8fa4ff;">
+            Emphasis is placed on <strong>model selection</strong>,
+            <strong>performance comparison</strong>, and choosing the right algorithm
+            based on data characteristics and problem requirements.
+        </p>
+    </div>
+
+    <div class="hero-visual">
+        <div class="neural-animation">📈</div>
+    </div>
+</section>
+
+
+    <!-- Syllabus Section -->
+    <section class="syllabus-section" id="syllabus">
+        <h2 class="section-title">Unit III Syllabus Overview</h2>
+
+        <div class="syllabus-grid">
+            <div class="syllabus-card">
+                <h3>📉 Linear Regression</h3>
+                <p>
+                    Modeling relationships between variables to predict continuous outcomes
+                    using simple and multiple linear regression techniques.
+                </p>
+            </div>
+
+            <div class="syllabus-card">
+                <h3>📈 Polynomial Regression</h3>
+                <p>
+                    Capturing non-linear relationships between variables by extending linear
+                    regression with polynomial terms.
+                </p>
+            </div>
+
+            <div class="syllabus-card">
+                <h3>🔐 Logistic Regression</h3>
+                <p>
+                    Binary classification using probability estimation and decision
+                    boundaries for two-class prediction problems.
+                </p>
+            </div>
+
+            <div class="syllabus-card">
+                <h3>🌳 Decision Trees</h3>
+                <p>
+                    Tree-based models that split data using decision rules for both
+                    classification and regression tasks.
+                </p>
+            </div>
+
+            <div class="syllabus-card">
+                <h3>🌲 Random Forest</h3>
+                <p>
+                    Ensemble learning technique combining multiple decision trees to
+                    improve accuracy and reduce overfitting.
+                </p>
+            </div>
+
+            <div class="syllabus-card">
+                <h3>📍 k-Nearest Neighbors (k-NN)</h3>
+                <p>
+                    Instance-based learning that predicts outcomes based on similarity
+                    and distance between data points.
+                </p>
+            </div>
+
+            <div class="syllabus-card">
+                <h3>🧠 Naïve Bayes</h3>
+                <p>
+                    Probabilistic classification based on Bayes’ theorem with an assumption
+                    of feature independence.
+                </p>
+            </div>
+
+            <div class="syllabus-card">
+                <h3>📐 Support Vector Machines (SVM)</h3>
+                <p>
+                    Margin-based classification and regression using optimal hyperplanes
+                    in high-dimensional feature spaces.
+                </p>
+            </div>
+
+            <div class="syllabus-card">
+                <h3>⚖️ Model Selection & Comparison</h3>
+                <p>
+                    Evaluating and comparing models using appropriate metrics to select
+                    the best-performing algorithm for a given problem.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="divider"></div>
+
+    <!-- Topic 1 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">1</div>
+            <h2>Linear Regression</h2>
+
+            <div class="topic-content">
+                <p>
+                    <strong>Definition:</strong> Linear Regression is a supervised learning
+                    algorithm used to model the relationship between a dependent (target)
+                    variable and one or more independent (input) variables by fitting a
+                    straight-line equation to observed data.
+                </p>
+
+                <p>
+                    The primary objective of linear regression is to predict continuous
+                    numerical values by learning how changes in input variables influence
+                    the output variable.
+                </p>
+
+                <div class="highlight-box">
+                    <strong>Core Idea:</strong> Linear regression assumes that the relationship
+                    between variables can be approximated using a straight line that minimizes
+                    prediction error.
+                </div>
+
+                <p><strong>Mathematical Representation:</strong></p>
+                <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                    <strong>y = β₀ + β₁x + ε</strong><br>
+                    where y is the predicted value, β₀ is the intercept, β₁ is the slope,
+                    x is the input feature, and ε represents the error term.
+                </p>
+
+                <p><strong>Types of Linear Regression:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Simple Linear Regression:</strong> Uses one independent variable
+                        to predict the output.</li>
+                    <li><strong>Multiple Linear Regression:</strong> Uses multiple independent
+                        variables to predict the output.</li>
+                </ul>
+
+                <p><strong>Key Assumptions:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Linear relationship between input and output variables</li>
+                    <li>Independence of observations</li>
+                    <li>Homoscedasticity (constant variance of errors)</li>
+                    <li>Normally distributed error terms</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;">
+                    <strong>Real-World Example:</strong> Linear regression is widely used to
+                    predict house prices based on factors such as area, number of rooms,
+                    and location. It is also applied in sales forecasting, salary prediction,
+                    and demand estimation.
+                </p>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/nk2CQITm_eo"
+                    title="Linear Regression Explained"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="divider"></div>
+
+
+    <!-- Topic 2 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">2</div>
+            <h2>Polynomial Regression</h2>
+
+            <div class="topic-content">
+                <p>
+                    <strong>Definition:</strong> Polynomial Regression is an extension of linear
+                    regression that models the relationship between the dependent variable and
+                    independent variable(s) as an nth-degree polynomial. It is used when the
+                    relationship between variables is non-linear but can be approximated by
+                    a polynomial curve.
+                </p>
+
+                <p>
+                    Although the resulting model represents a curve, polynomial regression is
+                    still considered a linear model because it is linear in terms of the model
+                    coefficients.
+                </p>
+
+                <div class="highlight-box">
+                    <strong>Core Idea:</strong> Polynomial regression captures non-linear patterns
+                    by transforming input features into higher-degree polynomial terms.
+                </div>
+
+                <p><strong>Mathematical Representation:</strong></p>
+                <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                    <strong>
+                        y = β₀ + β₁x + β₂x² + β₃x³ + … + βₙxⁿ + ε
+                    </strong><br>
+                    where n represents the degree of the polynomial.
+                </p>
+
+                <p><strong>Key Characteristics:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Models curved relationships between variables.</li>
+                    <li>Degree of polynomial controls model complexity.</li>
+                    <li>Higher degrees may lead to overfitting.</li>
+                    <li>Requires careful feature scaling and regularization.</li>
+                </ul>
+
+                <p><strong>When to Use Polynomial Regression:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>When linear regression underfits the data.</li>
+                    <li>When residual plots show systematic patterns.</li>
+                    <li>When domain knowledge suggests a curved relationship.</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;">
+                    <strong>Real-World Example:</strong> Polynomial regression is used to model
+                    growth trends, such as predicting population growth, modeling vehicle
+                    braking distance, and estimating energy consumption patterns that change
+                    non-linearly over time.
+                </p>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/Qptu7F4P7Sg"
+                    title="Polynomial Regression Explained"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="divider"></div>
+
+    <!-- Topic 3 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">3</div>
+            <h2>Logistic Regression for Binary Classification</h2>
+
+            <div class="topic-content">
+                <p>
+                    <strong>Definition:</strong> Logistic Regression is a supervised learning
+                    algorithm used for binary classification problems, where the target variable
+                    has two possible outcomes such as yes/no, true/false, or 0/1. Instead of
+                    predicting continuous values, it estimates the probability that an instance
+                    belongs to a particular class.
+                </p>
+
+                <p>
+                    Logistic regression applies a sigmoid (logistic) function to transform a
+                    linear combination of input features into a probability value between 0 and 1.
+                </p>
+
+                <div class="highlight-box">
+                    <strong>Core Idea:</strong> Logistic regression models the likelihood of a
+                    binary outcome by mapping linear predictions to probabilities using the
+                    sigmoid function.
+                </div>
+
+                <p><strong>Mathematical Representation:</strong></p>
+                <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                    <strong>
+                        p = 1 / (1 + e<sup>-(β₀ + β₁x₁ + β₂x₂ + … + βₙxₙ)</sup>)
+                    </strong><br>
+                    where p represents the probability of the positive class.
+                </p>
+
+                <p><strong>Key Characteristics:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Outputs probabilities rather than class labels directly.</li>
+                    <li>Uses a decision threshold (commonly 0.5) for classification.</li>
+                    <li>Assumes a linear relationship between features and log-odds.</li>
+                    <li>Works well for linearly separable data.</li>
+                </ul>
+
+                <p><strong>Evaluation Metrics:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Accuracy</li>
+                    <li>Precision, Recall, and F1-score</li>
+                    <li>ROC Curve and AUC</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;">
+                    <strong>Real-World Example:</strong> Logistic regression is widely used in
+                    applications such as email spam detection (spam/not spam), credit risk
+                    assessment (default/non-default), medical diagnosis (disease/no disease),
+                    and customer churn prediction.
+                </p>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/yIYKR4sgzI8"
+                    title="Logistic Regression Explained"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="divider"></div>
+
+    <!-- Topic 4 -->
+    <section class="topic-section">
+        <div class="topic-card">
+            <div class="topic-number">4</div>
+            <h2>Decision Trees</h2>
+
+            <div class="topic-content">
+                <p>
+                    <strong>Definition:</strong> Decision Trees are supervised learning algorithms
+                    used for both <strong>classification</strong> and <strong>regression</strong>
+                    problems. They model decision-making as a tree-like structure where data is
+                    repeatedly split based on feature values until a final prediction is reached.
+                </p>
+
+                <p>
+                    A decision tree mimics human decision logic. At each step, the algorithm asks
+                    a question about the data (for example, “Is income greater than ₹50,000?”) and
+                    routes the data down different branches based on the answer.
+                </p>
+
+                <div class="highlight-box">
+                    <strong>Core Idea:</strong> Break a complex decision into a sequence of simpler
+                    decisions that are easy to understand and interpret.
+                </div>
+
+                <p><strong>How a Decision Tree Works:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>The algorithm starts with the entire dataset at the <strong>root node</strong>.</li>
+                    <li>It selects the best feature to split the data based on a purity measure.</li>
+                    <li>The dataset is divided into subsets according to the chosen feature.</li>
+                    <li>This process is repeated recursively until a stopping condition is met.</li>
+                    <li>The final predictions are stored in <strong>leaf nodes</strong>.</li>
+                </ul>
+
+                <p><strong>Key Components of a Decision Tree:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li><strong>Root Node:</strong> Represents the full dataset and initiates the first split.</li>
+                    <li><strong>Decision Nodes:</strong> Internal nodes that test a feature value.</li>
+                    <li><strong>Leaf Nodes:</strong> Terminal nodes that output the predicted class or value.</li>
+                    <li><strong>Branches:</strong> Paths representing outcomes of decisions.</li>
+                </ul>
+
+                <p><strong>Splitting Criteria (Important for Exams):</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>
+                        <strong>Entropy:</strong> Measures the randomness or uncertainty in the data.
+                        Lower entropy means purer nodes.
+                    </li>
+                    <li>
+                        <strong>Information Gain:</strong> Reduction in entropy after a split.
+                        The feature with the highest information gain is selected.
+                    </li>
+                    <li>
+                        <strong>Gini Index:</strong> Measures impurity in classification tasks.
+                        Lower Gini value indicates a better split.
+                    </li>
+                    <li>
+                        <strong>Mean Squared Error (MSE):</strong> Used for regression trees to
+                        minimize prediction error.
+                    </li>
+                </ul>
+
+                <p><strong>Stopping Criteria:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Maximum tree depth reached</li>
+                    <li>Minimum number of samples per node</li>
+                    <li>No further improvement in impurity reduction</li>
+                </ul>
+
+                <p><strong>Advantages:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Easy to visualize and interpret</li>
+                    <li>Handles both numerical and categorical data</li>
+                    <li>Requires little data preprocessing</li>
+                    <li>Works well with non-linear relationships</li>
+                </ul>
+
+                <p><strong>Limitations:</strong></p>
+                <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                    <li>Prone to overfitting if the tree is too deep</li>
+                    <li>Sensitive to small changes in training data</li>
+                    <li>Single trees may have lower accuracy compared to ensemble methods</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;">
+                    <strong>Real-World Example:</strong> In a loan approval system, a decision tree
+                    may check income level, credit score, employment status, and existing loans
+                    to decide whether a loan should be approved or rejected. Because the logic is
+                    transparent, banks prefer decision trees when explainability is required.
+                </p>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/7VeUPuFGJHk"
+                    title="Decision Trees Explained"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="divider"></div>
+
+    <!-- Topic 5 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">5</div>
+        <h2>Random Forest</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Definition:</strong> Random Forest is an ensemble learning algorithm
+                that builds multiple decision trees and combines their outputs to improve
+                prediction accuracy and reduce overfitting. It can be used for both
+                <strong>classification</strong> and <strong>regression</strong> problems.
+            </p>
+
+            <p>
+                By introducing randomness in data sampling and feature selection, random
+                forest ensures that individual trees are diverse, leading to a more robust
+                and generalized model.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Core Idea:</strong> Instead of trusting a single decision tree,
+                random forest aggregates predictions from many trees to obtain a reliable
+                final result.
+            </div>
+
+            <p><strong>Algorithm Steps (Random Forest):</strong></p>
+            <ol style="margin-left: 1.8rem; color: #d0d0e8; line-height: 1.8;">
+                <li>Randomly select N samples from the training dataset with replacement
+                    (bootstrap sampling).</li>
+                <li>Construct a decision tree using the selected sample.</li>
+                <li>At each node, randomly choose a subset of features.</li>
+                <li>Select the best feature from this subset using a splitting criterion
+                    (Gini Index / Information Gain / MSE).</li>
+                <li>Grow the tree until a stopping condition is reached.</li>
+                <li>Repeat the above steps to build multiple trees.</li>
+                <li>Combine predictions from all trees to produce the final output.</li>
+            </ol>
+
+            <p><strong>Random Forest for Classification:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Each decision tree predicts a <strong>class label</strong>.</li>
+                <li>The final output is determined by <strong>majority voting</strong>
+                    among all trees.</li>
+                <li>Common splitting criteria include <strong>Gini Index</strong> and
+                    <strong>Entropy</strong>.</li>
+                <li>Used in problems where the target variable is categorical.</li>
+            </ul>
+
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                <em>Examples:</em> Spam detection, fraud detection, disease diagnosis,
+                customer churn prediction.
+            </p>
+
+            <p><strong>Random Forest for Regression:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Each decision tree predicts a <strong>continuous value</strong>.</li>
+                <li>The final output is the <strong>average</strong> of predictions
+                    from all trees.</li>
+                <li>Splits are based on minimizing <strong>Mean Squared Error (MSE)</strong>.</li>
+                <li>Used when the target variable is numerical.</li>
+            </ul>
+
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                <em>Examples:</em> House price prediction, sales forecasting,
+                demand estimation, stock price prediction.
+            </p>
+
+            <p><strong>Advantages:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>High accuracy and strong generalization</li>
+                <li>Reduces overfitting compared to single decision trees</li>
+                <li>Handles missing values and noisy data well</li>
+                <li>Provides feature importance measures</li>
+            </ul>
+
+            <p><strong>Limitations:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Less interpretable than a single decision tree</li>
+                <li>Requires more computational resources</li>
+                <li>Large forests may increase model complexity</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem;">
+                <strong>Real-World Example:</strong> In banking systems, random forest
+                classification models identify fraudulent transactions, while random
+                forest regression models estimate credit risk scores and expected loan
+                losses.
+            </p>
+        </div>
+
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/J4Wdy0Wc_xQ"
+                title="Random Forest Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+    <div class="divider"></div>
+
+    <!-- Topic 6 -->
+    <!-- Topic 6 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">6</div>
+        <h2>k-Nearest Neighbors (k-NN)</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Definition:</strong> k-Nearest Neighbors (k-NN) is a supervised,
+                instance-based learning algorithm used for both classification and regression.
+                It makes predictions based on the similarity between a new data point and
+                the k closest data points in the training dataset.
+            </p>
+
+            <p>
+                Unlike most machine learning algorithms, k-NN does not build an explicit
+                model during training. Instead, it stores the training data and performs
+                computation only at the time of prediction.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Core Idea:</strong> Similar data points tend to have similar outcomes.
+                A data point is classified or predicted based on its nearest neighbors.
+            </div>
+
+            <p><strong>Algorithm Steps (k-NN):</strong></p>
+            <ol style="margin-left: 1.8rem; color: #d0d0e8; line-height: 1.8;">
+                <li>Select the number of neighbors <strong>k</strong>.</li>
+                <li>Calculate the distance between the new data point and all training points.</li>
+                <li>Select the <strong>k nearest neighbors</strong> based on minimum distance.</li>
+                <li>
+                    For prediction:
+                    <ul style="margin-left: 1.5rem;">
+                        <li><strong>Classification:</strong> Assign the class that occurs most
+                            frequently among the k neighbors.</li>
+                        <li><strong>Regression:</strong> Compute the average of the values of
+                            the k neighbors.</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <p><strong>Distance Metrics:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li><strong>Euclidean Distance:</strong> Most commonly used for continuous data</li>
+                <li><strong>Manhattan Distance:</strong> Sum of absolute differences</li>
+                <li><strong>Minkowski Distance:</strong> Generalized distance metric</li>
+                <li><strong>Hamming Distance:</strong> Used for categorical or binary data</li>
+            </ul>
+
+            <p><strong>k-NN for Classification:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Each neighbor votes for its class label.</li>
+                <li>The class with the maximum votes is assigned to the new data point.</li>
+                <li>Choosing an appropriate value of <strong>k</strong> is crucial.</li>
+            </ul>
+
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                <em>Examples:</em> Handwritten digit recognition, spam filtering,
+                disease classification.
+            </p>
+
+            <p><strong>k-NN for Regression:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Predicts a continuous value.</li>
+                <li>The output is the average of values of the k nearest neighbors.</li>
+                <li>Distance-weighted averaging can improve accuracy.</li>
+            </ul>
+
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                <em>Examples:</em> House price prediction, temperature estimation,
+                sales forecasting.
+            </p>
+
+            <p><strong>Advantages:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Simple and intuitive to understand</li>
+                <li>No training phase required</li>
+                <li>Adapts easily to new data</li>
+            </ul>
+
+            <p><strong>Limitations:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Computationally expensive for large datasets</li>
+                <li>Sensitive to noisy data and irrelevant features</li>
+                <li>Requires feature scaling for accurate distance measurement</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem;">
+                <strong>Real-World Example:</strong> In recommendation systems, k-NN
+                identifies users with similar preferences to recommend movies, products,
+                or songs. In healthcare, it helps classify patients based on similarity
+                to historical cases.
+            </p>
+        </div>
+
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/HVXime0nQeI"
+                title="k-Nearest Neighbors Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+
+    <div class="divider"></div>
+
+    <!-- Topic 7 -->
+    <!-- Topic 7 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">7</div>
+        <h2>Naïve Bayes Classifier</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Definition:</strong> Naïve Bayes is a supervised, probabilistic
+                classification algorithm based on <strong>Bayes’ Theorem</strong>.
+                It is primarily used for classification problems and assumes that
+                all input features are conditionally independent given the class label.
+            </p>
+
+            <p>
+                Despite its simple and “naïve” assumption of feature independence,
+                Naïve Bayes performs remarkably well in many real-world applications,
+                especially with high-dimensional data.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Core Idea:</strong> Predict the class that has the highest
+                posterior probability given the input features.
+            </div>
+
+            <p><strong>Bayes’ Theorem:</strong></p>
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                <strong>
+                    P(C | X) = [ P(X | C) × P(C) ] / P(X)
+                </strong><br>
+                where:<br>
+                P(C | X) = Posterior probability<br>
+                P(X | C) = Likelihood<br>
+                P(C) = Prior probability<br>
+                P(X) = Evidence
+            </p>
+
+            <p><strong>Naïve Independence Assumption:</strong></p>
+            <p style="margin-left: 1.5rem; color: #d0d0e8;">
+                All features are assumed to be independent of each other given the class.
+                This simplifies computation and makes the algorithm fast and scalable.
+            </p>
+
+            <p><strong>Algorithm Steps (Naïve Bayes):</strong></p>
+            <ol style="margin-left: 1.8rem; color: #d0d0e8; line-height: 1.8;">
+                <li>Calculate the prior probability for each class.</li>
+                <li>Compute the likelihood of each feature given each class.</li>
+                <li>For a new data point, apply Bayes’ theorem to calculate the posterior probability for each class.</li>
+                <li>Assign the class with the highest posterior probability.</li>
+            </ol>
+
+            <p><strong>Types of Naïve Bayes Classifiers:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li><strong>Gaussian Naïve Bayes:</strong> Assumes features follow a normal distribution.</li>
+                <li><strong>Multinomial Naïve Bayes:</strong> Used for discrete counts (e.g., word frequencies).</li>
+                <li><strong>Bernoulli Naïve Bayes:</strong> Used for binary features (0/1).</li>
+            </ul>
+
+            <p><strong>Advantages:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Simple and easy to implement</li>
+                <li>Very fast training and prediction</li>
+                <li>Works well with high-dimensional data</li>
+                <li>Requires relatively small training datasets</li>
+            </ul>
+
+            <p><strong>Limitations:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Strong independence assumption is often unrealistic</li>
+                <li>Performance may degrade if features are highly correlated</li>
+                <li>Not suitable for complex relationships</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem;">
+                <strong>Real-World Example:</strong> Naïve Bayes is widely used in
+                email spam filtering, sentiment analysis, document classification,
+                and recommendation systems due to its efficiency and scalability.
+            </p>
+        </div>
+
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/O2L2Uv9pdDA"
+                title="Naïve Bayes Classifier Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+
+    <div class="divider"></div>
+
+    <!-- Topic 8 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">8</div>
+        <h2>Support Vector Machines (SVM)</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Definition:</strong> Support Vector Machines (SVM) are supervised
+                learning algorithms used for <strong>classification</strong> and
+                <strong>regression</strong>. SVM works by finding an optimal decision
+                boundary (hyperplane) that best separates data points of different classes.
+            </p>
+
+            <p>
+                The key objective of SVM is to maximize the <strong>margin</strong>,
+                which is the distance between the decision boundary and the nearest
+                data points from each class, called <strong>support vectors</strong>.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Core Idea:</strong> Find the hyperplane that separates classes
+                with the maximum possible margin to improve generalization.
+            </div>
+
+            <p><strong>Key Terminologies:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li><strong>Hyperplane:</strong> Decision boundary that separates classes.</li>
+                <li><strong>Margin:</strong> Distance between hyperplane and nearest data points.</li>
+                <li><strong>Support Vectors:</strong> Data points closest to the hyperplane.</li>
+                <li><strong>Kernel:</strong> Function that transforms data into higher dimensions.</li>
+            </ul>
+
+            <p><strong>Algorithm Steps (SVM):</strong></p>
+            <ol style="margin-left: 1.8rem; color: #d0d0e8; line-height: 1.8;">
+                <li>Represent training data points in an n-dimensional feature space.</li>
+                <li>Identify a hyperplane that separates data points of different classes.</li>
+                <li>Maximize the margin between the hyperplane and nearest data points.</li>
+                <li>Select support vectors that lie closest to the decision boundary.</li>
+                <li>Apply kernel functions if data is not linearly separable.</li>
+                <li>Use the trained model to classify or predict new data points.</li>
+            </ol>
+
+            <p><strong>Types of SVM:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li><strong>Linear SVM:</strong> Used when data is linearly separable.</li>
+                <li><strong>Non-Linear SVM:</strong> Uses kernel tricks for complex boundaries.</li>
+            </ul>
+
+            <p><strong>Common Kernel Functions:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li><strong>Linear Kernel</strong></li>
+                <li><strong>Polynomial Kernel</strong></li>
+                <li><strong>Radial Basis Function (RBF)</strong></li>
+                <li><strong>Sigmoid Kernel</strong></li>
+            </ul>
+
+            <p><strong>SVM for Classification:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Separates classes using an optimal hyperplane.</li>
+                <li>Decision depends only on support vectors.</li>
+                <li>Effective for high-dimensional data.</li>
+            </ul>
+
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                <em>Examples:</em> Face recognition, spam detection,
+                handwriting recognition, bioinformatics.
+            </p>
+
+            <p><strong>SVM for Regression (SVR):</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Predicts continuous values.</li>
+                <li>Fits data within an ε-insensitive margin.</li>
+                <li>Ignores small errors to improve robustness.</li>
+            </ul>
+
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                <em>Examples:</em> Stock price prediction,
+                demand forecasting, trend analysis.
+            </p>
+
+            <p><strong>Advantages:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Effective in high-dimensional spaces</li>
+                <li>Works well with small datasets</li>
+                <li>Robust against overfitting</li>
+            </ul>
+
+            <p><strong>Limitations:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Computationally expensive for large datasets</li>
+                <li>Choice of kernel is critical</li>
+                <li>Less interpretable compared to decision trees</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem;">
+                <strong>Real-World Example:</strong> In medical diagnosis, SVM
+                classifies patients as healthy or diseased based on clinical
+                parameters. In finance, SVM models help detect fraudulent transactions
+                with high accuracy.
+            </p>
+        </div>
+
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/efR1C6CvhmE"
+                title="Support Vector Machines Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+
+    <div class="divider"></div>
+
+    <!-- Topic 9 -->
+<section class="topic-section">
+    <div class="topic-card">
+        <div class="topic-number">9</div>
+        <h2>Model Selection and Comparison</h2>
+
+        <div class="topic-content">
+            <p>
+                <strong>Definition:</strong> Model Selection and Comparison is the process of
+                choosing the most suitable predictive model from a set of candidate models
+                based on their performance, generalization ability, and suitability for a
+                given problem.
+            </p>
+
+            <p>
+                Since no single algorithm performs best for all datasets (No Free Lunch
+                Theorem), multiple models are trained and evaluated to identify the one
+                that provides the best balance between accuracy, complexity, and robustness.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Core Idea:</strong> The best model is not the one that fits the training
+                data perfectly, but the one that performs well on unseen data.
+            </div>
+
+            <p><strong>Steps in Model Selection:</strong></p>
+            <ol style="margin-left: 1.8rem; color: #d0d0e8; line-height: 1.8;">
+                <li>Understand the problem type (classification or regression).</li>
+                <li>Select suitable candidate algorithms.</li>
+                <li>Split the dataset into training and testing sets.</li>
+                <li>Train multiple models on the training data.</li>
+                <li>Evaluate models using appropriate performance metrics.</li>
+                <li>Compare results and select the best-performing model.</li>
+            </ol>
+
+            <p><strong>Evaluation Metrics for Classification:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li><strong>Accuracy:</strong> Proportion of correctly classified instances.</li>
+                <li><strong>Precision:</strong> Correct positive predictions among predicted positives.</li>
+                <li><strong>Recall (Sensitivity):</strong> Correct positive predictions among actual positives.</li>
+                <li><strong>F1-Score:</strong> Harmonic mean of precision and recall.</li>
+                <li><strong>ROC Curve & AUC:</strong> Measures trade-off between true positive and false positive rates.</li>
+            </ul>
+
+            <p><strong>Evaluation Metrics for Regression:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li><strong>Mean Absolute Error (MAE):</strong> Average absolute prediction error.</li>
+                <li><strong>Mean Squared Error (MSE):</strong> Average squared prediction error.</li>
+                <li><strong>Root Mean Squared Error (RMSE):</strong> Square root of MSE.</li>
+                <li><strong>R² Score:</strong> Proportion of variance explained by the model.</li>
+            </ul>
+
+            <p><strong>Bias–Variance Tradeoff:</strong></p>
+            <p style="margin-left: 1.5rem; color: #b0d0e8;">
+                A good model balances bias (underfitting) and variance (overfitting).
+                Simple models tend to have high bias, while complex models tend to have
+                high variance.
+            </p>
+
+            <p><strong>Cross-Validation:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Divides data into multiple folds.</li>
+                <li>Trains and tests the model multiple times.</li>
+                <li>Provides a more reliable estimate of model performance.</li>
+                <li>Common methods: k-Fold and Stratified k-Fold.</li>
+            </ul>
+
+            <p><strong>Factors Influencing Model Choice:</strong></p>
+            <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+                <li>Nature and size of the dataset</li>
+                <li>Interpretability requirements</li>
+                <li>Computational cost and training time</li>
+                <li>Prediction accuracy and stability</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem;">
+                <strong>Real-World Example:</strong> In a customer churn prediction problem,
+                logistic regression may offer interpretability, while random forest or SVM
+                may provide higher accuracy. Model selection ensures the chosen approach
+                aligns with both business objectives and performance requirements.
+            </p>
+        </div>
+
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/5oH9Nr3bKfw"
+                title="Model Selection and Evaluation Explained"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+
+
+    <div class="divider"></div>
+
+   <!-- Summary Section -->
+<section class="summary-section">
+    <h2>Unit III Summary: Key Takeaways</h2>
+
+    <p>
+        Unit III focuses on the core supervised learning techniques used in predictive
+        modeling—regression and classification. By understanding how different algorithms
+        learn patterns from labeled data, learners gain the ability to build accurate,
+        interpretable, and scalable predictive models for real-world decision-making.
+    </p>
+
+    <p><strong>Core Learning Outcomes:</strong></p>
+    <ul style="margin-left: 1.5rem; color: #d0d0e8;">
+        <li>
+            Linear and Polynomial Regression enable prediction of continuous values by
+            modeling linear and non-linear relationships between variables.
+        </li>
+        <li>
+            Logistic Regression provides a probabilistic framework for binary classification
+            problems using the sigmoid function and decision thresholds.
+        </li>
+        <li>
+            Decision Trees offer intuitive, rule-based modeling that is easy to interpret,
+            while Random Forest improves accuracy and robustness through ensemble learning.
+        </li>
+        <li>
+            k-Nearest Neighbors classifies or predicts outcomes based on similarity and
+            distance metrics, highlighting the importance of feature scaling.
+        </li>
+        <li>
+            Naïve Bayes leverages Bayes’ theorem for fast and efficient probabilistic
+            classification, particularly effective for high-dimensional data.
+        </li>
+        <li>
+            Support Vector Machines construct optimal decision boundaries by maximizing
+            margins and applying kernel methods for complex, non-linear problems.
+        </li>
+        <li>
+            Model selection and comparison depend on appropriate evaluation metrics such as
+            accuracy, precision, recall, F1-score, and error measures to ensure reliable
+            generalization.
+        </li>
+    </ul>
+
+    <p style="margin-top: 2rem;">
+        <strong>Next Steps:</strong> In Unit IV, the focus shifts to model evaluation and
+        validation techniques, including training–testing strategies, cross-validation,
+        and performance metrics. These concepts are essential for assessing model reliability
+        and ensuring predictive systems perform effectively on unseen data.
+    </p>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2024 Predictive Analytics Academy. All rights reserved.</p>
+    <p>Empowering learners with practical machine learning and predictive modeling skills.</p>
+    <p>For faculty inquiries: faculty@pa-academy.edu | Contact: info@pa-academy.edu</p>
+</footer>
+
+    <script>
+        // Smooth scroll behavior for navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const section = document.querySelector(href);
+                    if (section) {
+                        section.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Add scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.topic-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Disable right-click and certain key combinations
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('keydown', function (event) {
+            // Disable F12
+            if (event.keyCode === 123) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+Shift+I
+            if (event.ctrlKey && event.shiftKey && event.keyCode === 73) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+U
+            if (event.ctrlKey && event.keyCode === 85) {
+                event.preventDefault();
+            }
+        });
+        
+    </script>
+</body>
+</html>

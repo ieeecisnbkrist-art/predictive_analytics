@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Analytics – Course Syllabus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d4ff;
+            --secondary: #ff006e;
+            --accent: #8338ec;
+            --dark-bg: #0a0e27;
+            --dark-card: #1a1f3a;
+            --light-text: #e0e0ff;
+            --muted: #7a8aa0;
+            --glow-blue: rgba(0, 212, 255, 0.3);
+            --glow-purple: rgba(131, 56, 236, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1629 100%);
+            color: var(--light-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00d4ff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #7c3aed);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00d4ff;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(131, 56, 236, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #00d4ff, #ff006e, #8338ec);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            z-index: 10;
+            position: relative;
+            animation: slideInUp 0.8s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Content Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .unit {
+            background: linear-gradient(135deg, rgba(26, 31, 58, 0.8), rgba(26, 31, 58, 0.4));
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .unit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .unit:nth-child(1) { animation-delay: 0.1s; }
+        .unit:nth-child(2) { animation-delay: 0.2s; }
+        .unit:nth-child(3) { animation-delay: 0.3s; }
+        .unit:nth-child(4) { animation-delay: 0.4s; }
+        .unit:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .unit:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .unit:hover::before {
+            opacity: 1;
+        }
+
+        .unit h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            position: relative;
+            z-index: 10;
+        }
+
+        .unit p {
+            color: var(--light-text);
+            line-height: 1.8;
+            font-size: 1rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 1px solid rgba(0, 212, 255, 0.1);
+            padding: 2rem;
+            text-align: center;
+            color: var(--muted);
+            margin-top: 4rem;
+        }
+
+        .lecture-btn {
+            display: inline-block;
+            margin-top: 1.2rem;
+            cursor: pointer;
+            padding: 0.6rem 1.4rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #0a0e27;
+            background: linear-gradient(135deg, #00d4ff, #8338ec);
+            border-radius: 25px;
+            text-decoration: none;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 5;
+            cursor: pointer;
+
+        }
+
+        .lecture-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(131, 56, 236, 0.6);
+            cursor: pointer;
+        }
+
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+            }
+
+            .hero {
+                margin-top: 120px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            .unit {
+                padding: 1.5rem;
+            }
+
+            .unit h2 {
+                font-size: 1.3rem;
+            }
+
+            .unit p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="logo">PREDICTIVE ANALYTICS -NBKRIST</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="syllabus.html">Syllabus</a>
+            <a href="learningpath.html">Learning Path</a>
+            <a href="assessment.html">Assessment</a>
+            <a href="faculty-login.html">Faculty Login</a>
+        </nav>
+    </div>
+</header>
+
+<div class="hero">
+    <h1>Predictive Analytics – Course Syllabus</h1>
+</div>
+
+<section>
+    <div class="unit">
+        <h2>UNIT I – Introduction to Predictive Analytics</h2>
+        <p>
+            Introduction to Predictive Analytics and Business Intelligence, Types of
+            Predictive Models: Classification, Regression, Time Series, Supervised vs
+            Unsupervised Learning, Predictive Modeling Workflow, Applications in Marketing,
+            Finance, Healthcare, Challenges in Predictive Analytics.
+        </p>
+
+        <a href="lecture_notes/Introduction to Predictive Analytics-Unit 1.pptx"
+        class="lecture-btn"
+        target="_blank">
+        Lecture Notes
+        </a>
+    </div>  
+
+  
+
+    <div class="unit">
+        <h2>UNIT II – Data Preparation and Feature Engineering</h2>
+        <p>Data Cleaning: Handling Missing, Noisy, and Inconsistent Data, Feature Selection and Dimensionality Reduction (PCA, LDA), Feature Scaling: Normalization, Standardization, Encoding Categorical Variables, Feature Extraction and Construction, Dealing with Imbalanced Datasets.</p>
+        <a href="" class="lecture-btn">Lecture Notes</a>
+    </div>
+
+    <div class="unit">
+        <h2>UNIT III – Predictive Modeling with Regression and Classification</h2>
+        <p>Linear Regression and Polynomial Regression, Logistic Regression for Binary Classification, Decision Trees and Random Forest, k-Nearest Neighbors (k-NN) and Naïve Bayes, Support Vector Machines (SVM), Model Selection and Comparison.</p>
+        <a href="" class="lecture-btn">Lecture Notes</a>
+    </div>
+
+    <div class="unit">
+        <h2>UNIT IV – Model Evaluation and Validation</h2>
+        <p>Training, Testing, and Validation Sets, Cross-Validation Techniques (k-Fold, Stratified, LOOCV), Evaluation Metrics: Accuracy, Precision, Recall, F1 Score, ROC-AUC, Confusion Matrix and Classification Report, Bias-Variance Trade-off and Overfitting, Hyperparameter Tuning: Grid Search, Random Search.</p>
+        <a href="" class="lecture-btn">Lecture Notes</a>
+    </div>
+
+    <div class="unit">
+        <h2>UNIT V – Predictive Analytics in Practice and Emerging Trends</h2>
+       
+        <p>Ensemble Learning: Bagging, Boosting (AdaBoost, XGBoost), Predictive Analytics with Time Series (ARIMA, Prophet), Deep Learning for Predictive Modeling (ANNs, LSTM), Use of Predictive Analytics in IoT, Retail, and Healthcare, Ethics and Privacy in Predictive Analytics, Building and Deploying End-to-End Predictive Systems.</p>
+        <a href="bg.pdf" class="lecture-btn">Lecture Notes</a>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Predictive Analytics Course. All rights reserved.</p>
+</footer>
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Disable right-click and certain key combinations
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('keydown', function (event) {
+            // Disable F12
+            if (event.keyCode === 123) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+Shift+I
+            if (event.ctrlKey && event.shiftKey && event.keyCode === 73) {
+                event.preventDefault();
+            }
+            // Disable Ctrl+U
+            if (event.ctrlKey && event.keyCode === 85) {
+                event.preventDefault();
+            }
+        });
+</script>
+</body>
+</html>
